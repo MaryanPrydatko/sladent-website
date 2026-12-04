@@ -37,6 +37,7 @@ const why = [
 
 const docs = DOCTORS.map((d) => ({ file: d.file, name: d[lang][0], role: d[lang][1] }));
 const quote = review('tati', lang);
+const thanks = review('maksym-t', lang);
 ---
 <Hero lang={lang} />
 
@@ -141,6 +142,16 @@ const quote = review('tati', lang);
         <span class="score"><b>{lang === 'uk' ? RATING.uk : RATING.en}</b>{x(`з 5, ${RATING.count} відгуки`, `out of 5, ${RATING.count} reviews`)}</span>
       </figcaption>
     </figure>
+    <figure class="thanks rv">
+      <div>
+      <div class="ph"><img src="/images/photos/caritas-thanks.jpg" width="1000" height="540" alt={x('Ярослав Григорович Придатко тримає подяку стоматології Sladent від БФ «Карітас», поруч команда клініки', 'Dr. Yaroslav Prydatko holding a thank-you letter to Sladent from the Caritas charity, with the clinic team')} loading="lazy" /></div>
+        <p class="cap">{x('Подяка стоматології Sladent від БФ «Карітас»', 'A thank-you to Sladent from the Caritas charity')}</p>
+      </div>
+      <div>
+        <blockquote><p>«{thanks.text}»</p></blockquote>
+        <figcaption>{thanks.name}, {x('відгук на Google', 'Google review, translated')}</figcaption>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -221,6 +232,13 @@ const quote = review('tati', lang);
   .score { display: inline-flex; align-items: baseline; gap: .5rem; }
   .score b { font: 700 1.75rem/1 var(--font-display); color: var(--ink); }
   .big .go { color: var(--ink); }
+  .thanks { margin: clamp(3rem, 6vw, 5rem) 0 0; display: grid; gap: 2rem; padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+  @media (min-width: 900px) { .thanks { grid-template-columns: 1.1fr 1fr; gap: clamp(3rem, 6vw, 6rem); align-items: center; } }
+  .thanks .ph { aspect-ratio: 1000 / 540; }
+  .thanks .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .thanks .cap { margin-top: .9rem; font-size: .9375rem; color: var(--grey); }
+  .thanks blockquote p { font: 600 clamp(1.25rem, 1rem + .8vw, 1.625rem)/1.35 var(--font-display); letter-spacing: -.01em; }
+  .thanks figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--grey); }
 
   /* The close: the one thing to do in the biggest type, then the whole team, full width */
   .end { background: var(--wall); padding-top: clamp(4.5rem, 9vw, 8.5rem); }
