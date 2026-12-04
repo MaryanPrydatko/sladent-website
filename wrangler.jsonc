@@ -2,7 +2,6 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sladent-site",
   "compatibility_date": "2026-12-01",
-  // Static files from dist; the Worker only runs first for /api/* (the booking form)
   "main": "worker/index.js",
   "workers_dev": false,
   "preview_urls": false,
@@ -17,7 +16,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Booking requests go out by email. BOOKING_TO is a secret: wrangler secret put BOOKING_TO
+  // BOOKING_TO (recipients) is a secret: wrangler secret put BOOKING_TO
   "send_email": [{ "name": "EMAIL" }],
   "vars": { "BOOKING_FROM": "zapys@sladent.com" },
   "observability": { "enabled": false }

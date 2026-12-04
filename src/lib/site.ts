@@ -1,4 +1,3 @@
-// Facts shared by every page. Copy that belongs to one page lives in that page.
 export type Lang = 'uk' | 'en';
 
 export const ORIGIN = 'https://sladent.com';
@@ -13,7 +12,6 @@ export const RATING = { uk: '4,8', en: '4.8', count: 93 };
 export const PAGES = ['', 'services/', 'team/', 'about/', 'reviews/', 'contact/'] as const;
 export type Page = (typeof PAGES)[number];
 
-/** Path of a page in a language, with the leading slash: ('en', 'team/') -> '/en/team/'. */
 export const path = (lang: Lang, page: string) => (lang === 'en' ? '/en/' : '/') + page;
 export const BOOK = (lang: Lang) => path(lang, 'contact/') + '#booking-form';
 
@@ -62,7 +60,7 @@ export const t = {
   },
 } as const;
 
-/** Real Google reviews, read 15 Oct 2026 (4.8 from 93). Short excerpts; the Ukrainian wording is kept as written. */
+// Real Google reviews: keep the wording as the patient wrote it
 export const REVIEWS = [
   { id: 'oleh', uk: ['Олег Б.', 'Послугами лікаря-стоматолога Придатка Ярослава Григоровича користуюся з 90-х років. За стоматологічною усмішкою завжди повертатимуся в клініку SLADENT.'], en: ['Oleh B.', 'I have been a patient of Dr. Yaroslav Prydatko since the 1990s. For a dentist I will always come back to SLADENT.'] },
   { id: 'tati', uk: ['Tati B.', 'Перевірено всією сімʼєю вже впродовж не одного десятка років. Щира рекомендація!'], en: ['Tati B.', 'Trusted by our whole family for more than a decade. Sincerely recommend.'] },
@@ -120,7 +118,6 @@ export const dentistSchema = {
   sameAs: [IG],
 };
 
-/** Questions patients ask, for the home page and its FAQ schema. Answers may hold a link, written as [text](href). */
 export const FAQ = {
   uk: [
     ['Чи приймаєте ви нових пацієнтів?', 'Так. Запишіться за телефоном +380 97 935 15 35, через [форму на сайті](/contact/#booking-form) або в клініці. Перший прийом починається з огляду.'],

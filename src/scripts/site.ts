@@ -1,15 +1,12 @@
-// Small live parts of the site. Every page reads fine without them.
 const doc = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const en = doc.lang === 'en';
 
-// Header line once the page scrolls
 const hdr = document.querySelector('.hdr');
 const onScroll = () => hdr?.classList.toggle('is-scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// Mobile menu
 const burger = document.querySelector<HTMLButtonElement>('.burger');
 const mmenu = document.getElementById('mmenu');
 if (burger && mmenu) {
@@ -24,18 +21,15 @@ if (burger && mmenu) {
   addEventListener('resize', () => { if (innerWidth > 1100) set(false); });
 }
 
-// Phones: the call and book bar appears once the page's own buttons have scrolled away
 const own = document.querySelector('[data-cta]');
 if (own && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => doc.classList.toggle('show-bar', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(own);
 } else doc.classList.add('show-bar');
-// ...and steps aside while the booking form is on screen, so it never covers a field
 const bookingBox = document.querySelector('[data-booking]');
 if (bookingBox && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => doc.classList.toggle('at-form', e.isIntersecting)).observe(bookingBox);
 }
 
-// Open or closed right now, in Kyiv time. Mon to Fri 09:00 to 20:00, Sat 10:00 to 15:00.
 const HOURS: Record<number, [number, number]> = { 1: [540, 1200], 2: [540, 1200], 3: [540, 1200], 4: [540, 1200], 5: [540, 1200], 6: [600, 900] };
 const DAY_UK = ['у неділю', 'у понеділок', 'у вівторок', 'у середу', 'у четвер', 'у пʼятницю', 'у суботу'];
 const DAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -68,7 +62,6 @@ const paint = () => {
 paint();
 setInterval(paint, 60000);
 
-// Before and after: follow the finger or mouse; a range input keeps keyboard and screen-reader control
 document.querySelectorAll<HTMLElement>('.ba').forEach((ba) => {
   const input = ba.querySelector('input')!;
   let raf = 0, next = 50, dragging = false, pending = false, sx = 0, sy = 0;
@@ -91,7 +84,6 @@ document.querySelectorAll<HTMLElement>('.ba').forEach((ba) => {
   set(+input.value);
 });
 
-// Horizontal rows (reviews, cases): arrow buttons move one card, and switch off at either end
 document.querySelectorAll<HTMLElement>('[data-row]').forEach((wrap) => {
   const row = wrap.querySelector<HTMLElement>('[data-track]');
   const [prev, next] = wrap.querySelectorAll<HTMLButtonElement>('[data-prev], [data-next]');
@@ -105,15 +97,12 @@ document.querySelectorAll<HTMLElement>('[data-row]').forEach((wrap) => {
   sync();
 });
 
-// Background loops play only while on screen, never with reduced motion
 if (!reduce && 'IntersectionObserver' in window) {
   const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.2 });
   document.querySelectorAll<HTMLVideoElement>('video[data-loop]').forEach((v) => { v.muted = true; vio.observe(v); });
 }
 
 
-// Booking form: posts to the Worker (worker/index.js) and shows the answer in place. Without JavaScript the
-// form posts normally and the Worker returns the contact page with the same message shown.
 document.querySelectorAll<HTMLElement>('[data-booking]').forEach((box) => {
   const form = box.querySelector('form')!;
   const done = box.querySelector<HTMLElement>('[data-done]')!;

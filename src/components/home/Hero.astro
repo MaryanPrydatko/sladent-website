@@ -1,7 +1,4 @@
 ---
-// Home hero, after novadental (Maryan's pick): one big face, very large type, the second line in a serif italic.
-// The face is Yaroslav Hryhorovych, who opened the clinic; the page takes the colour of the wall behind him,
-// so the photo fades into the page instead of sitting in a box. Today's status sits in the sentence (site.ts).
 import Button from '../ui/Button.astro';
 import Icon from '../Icon.astro';
 import { t, PHONE, PHONE_SHOWN, BOOK, type Lang } from '../../lib/site';
@@ -25,10 +22,8 @@ const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
 </section>
 
 <style>
-  /* The page takes --wall, the colour of the wall behind him (sampled from the photo) */
   .hero { position: relative; background: var(--wall); overflow: clip; }
-  /* On wide screens the header is see-through over the hero until the page scrolls. On phones it stays one solid
-     colour: Safari tints the status bar from it, and a header that changes colour on scroll makes that tint lag. */
+  /* Phones keep a solid header: a colour change on scroll makes Safari's status bar tint lag */
   @media (min-width: 901px) {
     :global(html:not(.menu-open) body:has(.hero) .hdr:not(.is-scrolled)), :global(html:not(.menu-open) body:has(.hero) .hdr:not(.is-scrolled) .burger) { background: transparent; }
     :global(body:has(.hero) main) { margin-top: calc(var(--hdr) * -1); }
@@ -57,7 +52,6 @@ const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
     .who { display: none; }
   }
 
-  /* One entrance, once: the words rise in, the face comes forward out of the wall */
   @media (prefers-reduced-motion: no-preference) {
     .in { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
     .lead.in { animation-delay: .12s; }

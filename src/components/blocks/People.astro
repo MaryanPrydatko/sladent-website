@@ -1,5 +1,4 @@
 ---
-// A row of portraits, all cropped the same, with the name and role under each face (and an optional line or quote).
 interface Person { file: string; name: string; role: string; note?: string; quote?: { text: string; by: string } }
 interface Props { people: Person[]; small?: boolean }
 const { people, small = false } = Astro.props;

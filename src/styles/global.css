@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
-/* Fixel by MacPaw (Kyiv), OFL 1.1, from github.com/MacPaw/Fixel. Full Ukrainian Cyrillic. */
+/* Fixel by MacPaw, OFL 1.1 (public/fonts/fixel/OFL.txt) */
 @font-face { font-family: "Fixel Display"; src: url("/fonts/fixel/FixelDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Fixel Display"; src: url("/fonts/fixel/FixelDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Fixel Text"; src: url("/fonts/fixel/FixelText-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Fixel Text"; src: url("/fonts/fixel/FixelText-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Fixel Text"; src: url("/fonts/fixel/FixelText-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
-/* Tokens from docs/style.md: warm paper, the wall colour from the hero portrait, ink, clinic red for booking only. */
 :root {
   --paper: #f5f2ec;
   --wall: #cbc3bb;
@@ -55,13 +54,11 @@
   .h1 { font-size: clamp(2.6rem, 1rem + 4.6vw, 6rem); line-height: 0.98; letter-spacing: -0.035em; }
   .h2 { font-size: clamp(2.1rem, 1.1rem + 3vw, 4rem); line-height: 1.02; letter-spacing: -0.03em; }
   .h3 { font-size: clamp(1.375rem, 1.1rem + .8vw, 1.875rem); line-height: 1.15; letter-spacing: -0.02em; }
-  /* The one serif accent: a few words in a heading, set in Playfair italic */
   :is(.h1, .h2, .h3) em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
   .lead { font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem); line-height: 1.5; color: var(--ink-2); max-width: 38ch; }
   .small { font-size: 0.9375rem; line-height: 1.45; }
   .muted { color: var(--grey); }
 
-  /* Sections: space separates them; a wall-coloured (or the one dark) section marks a change of subject */
   .sec { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
   .sec:not(.sec--wall, .sec--dark) + .sec:not(.sec--wall, .sec--dark) { padding-top: 0; }
   .sec--wall { background: var(--wall); }
@@ -70,27 +67,22 @@
   .sec-head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.25rem, 4.5vw, 4rem); }
   @media (min-width: 900px) { .sec-head--row { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 3rem; } }
 
-  /* Photos: rounded, never boxed with a border */
   .ph { border-radius: var(--r); overflow: clip; background: var(--wall); }
   .ph img, .ph video, .ph iframe { width: 100%; height: 100%; object-fit: cover; }
 
   .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .link:hover { color: var(--red); }
-  /* A text link that leads somewhere, with an arrow that nudges on hover */
   .go { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; text-decoration: none; }
   .go svg { width: 1.15em; height: 1.15em; transition: translate .2s; }
   .go:hover svg { translate: .25rem 0; }
   .go:hover { color: var(--red); }
 
-  /* Lists: a hairline between items, no markers */
   .marks { list-style: none; padding: 0; display: grid; }
   .marks li { padding: .8rem 0; border-top: 1px solid var(--line); }
   .marks li:last-child { border-bottom: 1px solid var(--line); }
 }
 
-/* Sections rise in as they scroll into view, tied to the scroll. Only with a mouse: on phones it lags the scroll.
-   Without support, on touch or with reduced motion, nothing is hidden. The timeline sits on a second selector so the minifier cannot fold it into the
-   shorthand, which Chrome then rejects. */
+/* Mouse only (it lags phone scrolling); the timeline sits on a second selector or the minifier folds it into the shorthand and Chrome drops it */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     .rv { animation: rv linear both; }

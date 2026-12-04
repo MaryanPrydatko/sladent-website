@@ -1,9 +1,5 @@
-// The site is static files; this Worker only answers POST /api/booking (the appointment form) and hands every
-// other request to the static assets. A request becomes an email to the clinic through Cloudflare Email Service.
-// Recipients live in the BOOKING_TO secret (comma separated, each a verified destination address), so no
-// personal address sits in the repo or the HTML.
 
-const MIN_MS = 3000; // a person needs at least this long to fill the form; bots post at once
+const MIN_MS = 3000;
 
 export default {
   async fetch(request, env) {
@@ -23,7 +19,7 @@ export default {
     const phone = get('phone').slice(0, 30);
     const note = get('note').slice(0, 1000);
 
-    // Honeypot filled or posted too fast: say it worked and send nothing
+    // Honeypot filled or posted under MIN_MS: answer as if sent, send nothing
     const t = Number(get('t'));
     if (get('website') || (t && Date.now() - t < MIN_MS)) return reply(200);
     if (name.length < 2 || phone.replace(/\D/g, '').length < 9) return reply(400);
@@ -50,8 +46,7 @@ export default {
     }
     return reply(200);
 
-    // With JavaScript the page shows the message itself; without it, send back the contact page with the
-    // matching message shown and the form hidden.
+    // Without JavaScript the form posts normally, so answer with the contact page and its message shown
     async function reply(status) {
       const ok = status === 200;
       if (js) return Response.json({ ok }, { status });

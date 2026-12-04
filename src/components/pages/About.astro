@@ -1,5 +1,4 @@
 ---
-// The clinic's story: who started it, how it grew, why people come back. One team photo, one video, one patient line.
 import PageHead from '../blocks/PageHead.astro';
 import Book from '../blocks/Book.astro';
 import Place from '../blocks/Place.astro';
@@ -7,7 +6,6 @@ import Icon from '../Icon.astro';
 import { path, review, type Lang } from '../../lib/site';
 const { lang } = Astro.props as { lang: Lang };
 const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
-// The quote is set very large, so only its first sentence is shown
 const q = review('oleh', lang);
 
 const values: [string, string][] = [

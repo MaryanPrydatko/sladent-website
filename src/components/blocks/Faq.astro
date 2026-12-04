@@ -1,9 +1,8 @@
 ---
-// Questions as native <details>: no script, opens with a plus that turns into a cross.
 import { FAQ, PHONE, PHONE_SHOWN, type Lang } from '../../lib/site';
 const { lang } = Astro.props as { lang: Lang };
 const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
-// Answers carry at most one [text](href) link; everything else is plain text, so escape it before adding the link.
+// Escape first, then turn the one [text](href) link into HTML
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const md = (s: string) => esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a class="link" href="$2">$1</a>');
 ---

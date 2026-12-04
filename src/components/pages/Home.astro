@@ -1,6 +1,4 @@
 ---
-// Home: a few sections after the hero, led by people. What we treat, why people stay (one
-// photo, four reasons), one result, all the doctors, a patient's words, and a full-width photo of the team to close.
 import Hero from '../home/Hero.astro';
 import BeforeAfter from '../blocks/BeforeAfter.astro';
 import Icon from '../Icon.astro';
@@ -169,7 +167,6 @@ const thanks = review('maksym-t', lang);
 </section>
 
 <style>
-  /* Each section opens on a thin rule: its name on the left, where to read more on the right */
   .tag { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: .9rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid rgb(21 21 21 / .2); font-size: .9375rem; color: var(--ink-2); }
   .tag .go { font-size: .9375rem; }
   .head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
@@ -186,11 +183,9 @@ const thanks = review('maksym-t', lang);
   .svc a:hover { padding-inline: .75rem; }
   .svc a:hover .a { background: var(--red); color: #fff; border-color: var(--red); rotate: -45deg; }
 
-  /* Why us: one real photo beside four numbered reasons, ruled like the services list */
   .why { display: grid; gap: 2.5rem; align-items: start; }
   @media (min-width: 900px) { .why { grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 6vw, 6rem); } .why .ph { position: sticky; top: calc(var(--hdr) + 1.5rem); } }
   .why .ph { aspect-ratio: 4 / 5; }
-  /* Phones: label and heading first, then the photo, then the list */
   @media (max-width: 899px) { .why { gap: 0; } .why > div:not(.ph) { display: contents; } .why .ph { order: 1; aspect-ratio: 4 / 3; margin-bottom: 2rem; } .why ol { order: 2; } }
   .why ol { list-style: none; padding: 0; border-top: 1px solid rgb(21 21 21 / .2); }
   .why li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-bottom: 1px solid rgb(21 21 21 / .2); }
@@ -200,7 +195,6 @@ const thanks = review('maksym-t', lang);
   .why li p { color: var(--ink-2); max-width: 46ch; font-size: 1.0625rem; }
   .why .now { font: 600 1.0625rem/1.3 var(--font-display); color: var(--ink); }
 
-  /* The microscope: the one dark band on the page, so it reads as the thing that sets the clinic apart */
   .mic .tag { border-top-color: rgb(255 255 255 / .25); color: #c9c9c6; }
   .mic .go { color: #fff; }
   .mic .go:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
@@ -240,7 +234,6 @@ const thanks = review('maksym-t', lang);
   .thanks blockquote p { font: 600 clamp(1.25rem, 1rem + .8vw, 1.625rem)/1.35 var(--font-display); letter-spacing: -.01em; }
   .thanks figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--grey); }
 
-  /* The close: the one thing to do in the biggest type, then the whole team, full width */
   .end { background: var(--wall); padding-top: clamp(4.5rem, 9vw, 8.5rem); }
   .say { display: grid; gap: 2rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
   @media (min-width: 1000px) { .say { grid-template-columns: 1.4fr 1fr; align-items: end; } }
