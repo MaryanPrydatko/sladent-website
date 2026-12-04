@@ -1,0 +1,68 @@
+---
+// Home hero, after novadental (Maryan's pick): one big face, very large type, the second line in a serif italic.
+// The face is Yaroslav Hryhorovych, who opened the clinic; the page takes the colour of the wall behind him,
+// so the photo fades into the page instead of sitting in a box. Today's status sits in the sentence (site.ts).
+import Button from '../ui/Button.astro';
+import { t, PHONE, PHONE_SHOWN, BOOK, type Lang } from '../../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const T = t[lang];
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+---
+<section class="hero" aria-labelledby="hero-title">
+  <img class="face" src="/images/team/yaroslav-prydatko.jpg" width="960" height="1200" alt={x('Ярослав Григорович Придатко, головний лікар', 'Dr. Yaroslav Prydatko, head doctor')} fetchpriority="high" />
+  <div class="wrap say">
+    <h1 class="h1 in" id="hero-title">{x('Сімейна стоматологія в Тернополі', 'Family dentist in Ternopil')} <em>{x('з 2008 року', 'since 2008')}</em></h1>
+    <div class="foot">
+      <p class="lead in">{x('Лікуємо дорослих і дітей з трьох років.', 'We treat adults, and children from age three.')} <b data-status>{x('У будні з 9:00 до 20:00, у суботу з 10:00 до 15:00.', 'Weekdays 9:00 to 20:00, Saturday 10:00 to 15:00.')}</b></p>
+      <div class="act in" data-cta>
+        <Button href={BOOK(lang)}>{T.bookLong}</Button>
+        <a class="call" href={`tel:${PHONE}`}>{x('або', 'or')} {PHONE_SHOWN}</a>
+      </div>
+      <p class="who in">{x('На фото Ярослав Григорович Придатко, головний і практикуючий лікар. Він відкрив клініку у 2008 році.', 'In the photo, Dr. Yaroslav Prydatko, head doctor and practising dentist. He opened the clinic in 2008.')}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The page takes --wall, the colour of the wall behind him (sampled from the photo) */
+  .hero { position: relative; background: var(--wall); overflow: clip; }
+  /* The header is see-through over the hero until the page scrolls */
+  :global(html:not(.menu-open) body:has(.hero) .hdr:not(.is-scrolled)), :global(html:not(.menu-open) body:has(.hero) .hdr:not(.is-scrolled) .burger) { background: transparent; }
+  :global(body:has(.hero) main) { margin-top: calc(var(--hdr) * -1); }
+
+  .face { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; aspect-ratio: 960 / 1200; object-fit: cover;
+    mask-image: linear-gradient(to right, transparent 0, #000 38%); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); }
+
+  .say { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; padding-top: calc(var(--hdr) + clamp(2rem, 6vh, 4.5rem)); padding-bottom: clamp(2rem, 6vh, 4rem); }
+  .say .h1 { font-size: clamp(2.6rem, 1rem + 4.6vw, 6rem); line-height: .98; max-width: 11ch; }
+  .say .h1 em { display: block; font: italic 400 1.08em/1 "Playfair Display", Georgia, serif; letter-spacing: -.02em; margin-top: .06em; }
+  .foot { display: grid; gap: 1.25rem; max-width: 30rem; }
+  .lead { color: var(--ink-2); }
+  .lead b { font-weight: 600; color: var(--ink); }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+  .call { font-weight: 600; font-size: 1.0625rem; text-decoration: none; white-space: nowrap; }
+  .call:hover { color: var(--red); }
+  .who { font-size: .9375rem; color: var(--ink-2); max-width: 34ch; }
+
+  @media (max-width: 900px) {
+    .hero { display: flex; flex-direction: column-reverse; }
+    .face { position: static; width: 100%; height: auto; aspect-ratio: 4 / 5; margin-top: -4rem;
+      mask-image: linear-gradient(to bottom, transparent 0, #000 22%); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
+    .say { min-height: 0; padding-top: calc(var(--hdr) + 2rem); padding-bottom: 0; gap: 1.5rem; }
+    .say .h1 { max-width: none; }
+    .act :global([data-slot="button"]) { width: 100%; }
+    .act { width: 100%; }
+    .who { display: none; }
+  }
+
+  /* One entrance, once: the words rise in, the face comes forward out of the wall */
+  @media (prefers-reduced-motion: no-preference) {
+    .in { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+    .lead.in { animation-delay: .12s; }
+    .act.in { animation-delay: .2s; }
+    .who.in { animation-delay: .28s; }
+    .face { animation: come 1.4s cubic-bezier(.2, .7, .2, 1) both; transform-origin: 70% 40%; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes come { from { opacity: 0; transform: scale(1.06); } }
+</style>

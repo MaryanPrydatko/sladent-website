@@ -1,0 +1,47 @@
+---
+// The closing block on most pages: how to book, today's status, the hours, and the face at reception.
+import Button from '../ui/Button.astro';
+import { t, PHONE, PHONE_SHOWN, BOOK, type Lang } from '../../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const T = t[lang];
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+---
+<section class="sec sec--wall book" aria-labelledby="book-title">
+  <div class="wrap grid">
+    <div class="say rv">
+      <h2 class="h2" id="book-title">{x('Запишіться', 'Book')} <em>{x('на прийом', 'a visit')}</em></h2>
+      <p class="lead">{x('Зателефонуйте або залиште заявку на сайті. Адміністратор передзвонить і підбере зручний час.', 'Call us or leave a request on the site. Our administrator will call you back and find a time that suits you.')}</p>
+      <p class="now"><span data-status>{x('У будні з 9:00 до 20:00, у суботу з 10:00 до 15:00.', 'Weekdays 9:00 to 20:00, Saturday 10:00 to 15:00.')}</span></p>
+      <div class="act">
+        <Button href={BOOK(lang)}>{T.bookLong}</Button>
+        <a class="call" href={`tel:${PHONE}`}>{x('або', 'or')} {PHONE_SHOWN}</a>
+      </div>
+      <ul class="marks hours">
+        {T.hours.map(([d, a, b]) => <li data-days={d}><span>{a}</span><span>{b}</span></li>)}
+      </ul>
+    </div>
+    <figure class="who rv">
+      <div class="ph"><img src="/images/team/nataliia-admin.jpg" width="960" height="1200" alt="" loading="lazy" /></div>
+      <figcaption>{x('Наталія Сергіївна, адміністратор клініки', 'Nataliia Serhiivna, the clinic administrator')}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1.2fr .8fr; gap: clamp(3rem, 7vw, 7rem); } }
+  .say { display: grid; gap: 1.5rem; }
+  .now { font: 600 1.25rem/1.3 var(--font-display); }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+  .call { font-weight: 600; font-size: 1.0625rem; text-decoration: none; white-space: nowrap; }
+  .call:hover { color: var(--red); }
+  .hours { max-width: 28rem; margin-top: .5rem; }
+  .hours li { display: flex; justify-content: space-between; gap: 1rem; border-color: rgb(21 21 21 / .18); }
+  .hours li:global(.is-today) { font-weight: 600; }
+  .who { margin: 0; max-width: 24rem; justify-self: end; width: 100%; }
+  .who .ph { aspect-ratio: 4 / 5; }
+  .who img { object-position: 60% 30%; }
+  .who figcaption { margin-top: .75rem; font-size: .9375rem; color: var(--ink-2); }
+  @media (max-width: 899px) { .who { justify-self: start; max-width: 18rem; } }
+  @media (max-width: 640px) { .act { width: 100%; } .act :global([data-slot="button"]) { width: 100%; } }
+</style>

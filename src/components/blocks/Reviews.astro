@@ -1,0 +1,35 @@
+---
+// Review excerpts in a row that scrolls sideways (scroll-snap), with arrow buttons on wide screens (site.ts).
+import Icon from '../Icon.astro';
+import { review, type ReviewId, type Lang } from '../../lib/site';
+interface Props { lang: Lang; ids: ReviewId[] }
+const { lang, ids } = Astro.props;
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+---
+<div class="row" data-row>
+  <ul class="track" data-track>
+    {ids.map((id) => { const r = review(id, lang); return (
+      <li><p>«{r.text}»</p><footer>{r.name}<span>{x('відгук на Google', 'Google review')}</span></footer></li>
+    ); })}
+  </ul>
+  <div class="ctl wrap">
+    <button type="button" data-prev aria-label={x('Попередній відгук', 'Previous review')}><Icon name="left" /></button>
+    <button type="button" data-next aria-label={x('Наступний відгук', 'Next review')}><Icon name="right" /></button>
+  </div>
+</div>
+
+<style>
+  .track { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 25rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding: 0 var(--gutter) .5rem; scrollbar-width: none; }
+  @media (min-width: 1360px) { .track { padding-inline: calc((100vw - var(--max)) / 2 + var(--gutter)); scroll-padding-inline: calc((100vw - var(--max)) / 2 + var(--gutter)); } }
+  .track::-webkit-scrollbar { display: none; }
+  li { scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.75rem; border-radius: var(--r); background: #fff; min-height: 15rem; }
+  li p { font-size: 1.0625rem; line-height: 1.5; }
+  footer { display: grid; font-weight: 600; font-size: .9375rem; }
+  footer span { font-weight: 400; color: var(--grey); }
+  .ctl { display: flex; gap: .5rem; margin-top: 1.25rem; }
+  .ctl button { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; transition: background-color .2s, color .2s; }
+  .ctl button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .ctl button:disabled { opacity: .35; cursor: default; }
+  .ctl svg { width: 1.25rem; height: 1.25rem; }
+  @media (hover: none) { .ctl { display: none; } }
+</style>

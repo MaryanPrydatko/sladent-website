@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/pages/Contact.astro';
+import { dentistSchema, faqSchema } from '../../lib/site';
+---
+<Base lang="uk" page="contact/" title="Контакти і запис · Sladent · Стоматологія родини Придатко · Тернопіль" description="Запис у Sladent: +380 97 935 15 35. Просп. Злуки, 8, Тернопіль. У будні з 9:00 до 20:00, у суботу з 10:00 до 15:00." schema={[dentistSchema, faqSchema('uk')]}>
+  <Contact lang="uk" />
+</Base>

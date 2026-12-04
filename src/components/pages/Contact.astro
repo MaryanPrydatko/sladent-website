@@ -1,0 +1,100 @@
+---
+// How to reach us and book: the four things people look for, the request form (worker/index.js emails it to the clinic),
+// common questions, and where we are.
+import PageHead from '../blocks/PageHead.astro';
+import Faq from '../blocks/Faq.astro';
+import Place from '../blocks/Place.astro';
+import Icon from '../Icon.astro';
+import Button from '../ui/Button.astro';
+import { t, PHONE, PHONE_SHOWN, EMAIL, MAPS, type Lang } from '../../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+const T = t[lang];
+---
+<PageHead lead={x('Найшвидше записатися телефоном. Або залиште заявку нижче, і адміністратор передзвонить.', 'The fastest way to book is by phone. Or leave a request below and our administrator will call you back.')}>
+  <Fragment slot="title">{x('Контакти ', 'Contact ')}<em>{x('і запис', 'and booking')}</em></Fragment>
+</PageHead>
+
+<section class="sec" aria-label={x('Контакти', 'Contact details')}>
+  <div class="wrap">
+    <ul class="rows">
+      <li class="rv"><span class="k">{x('Телефон', 'Phone')}</span><a class="v" href={`tel:${PHONE}`}>{PHONE_SHOWN}</a><span class="s">{x('Запис і питання', 'Booking and questions')}</span></li>
+      <li class="rv"><span class="k">{x('Пошта', 'Email')}</span><a class="v" href={`mailto:${EMAIL}`}>{EMAIL}</a><span class="s">{x('Для документів і довгих питань', 'For documents and longer questions')}</span></li>
+      <li class="rv"><span class="k">{x('Адреса', 'Address')}</span><a class="v" href={MAPS} rel="noopener" target="_blank">{T.addr1}</a><span class="s">{T.addr2}</span></li>
+      <li class="rv"><span class="k">{x('Графік', 'Hours')}</span><span class="v" data-status>{x('У будні з 9:00 до 20:00', 'Weekdays 9:00 to 20:00')}</span>
+        <span class="s hours">{T.hours.map(([d, a, b]) => <span data-days={d}>{a} {b}</span>)}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--wall" id="booking-form" aria-labelledby="f-t">
+  <div class="wrap form">
+    <div class="say rv">
+      <h2 class="h2" id="f-t">{x('Заявка ', 'Appointment ')}<em>{x('на прийом', 'request')}</em></h2>
+      <p class="lead">{x('Залиште імʼя і телефон. Адміністратор зателефонує і підбере зручний час.', 'Leave your name and phone number. Our administrator will call you to find a time.')}</p>
+      <a class="go" href={`tel:${PHONE}`}>{x('Або подзвоніть:', 'Or call:')} {PHONE_SHOWN}<Icon name="arrow" /></a>
+      <ul class="marks notes">
+        <li>{x('Можна записати одразу кількох членів родини', 'You can book for several family members at once')}</li>
+        <li>{x('Для дитини вкажіть її вік', 'For a child, please add their age')}</li>
+        <li>{x('Болить зараз? Телефонуйте, так швидше', 'In pain right now? Call us, it is faster')}</li>
+      </ul>
+    </div>
+    <div class="card rv" data-booking>
+      <form method="post" action="/api/booking">
+        <label><span>{x('Імʼя', 'Name')}</span><input name="name" autocomplete="name" required minlength="2" maxlength="80" /></label>
+        <label><span>{x('Телефон', 'Phone')}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 ()\-]{9,30}" placeholder="+380" maxlength="30" /></label>
+        <label><span>{x('Коментар', 'Comment')} <i>{x('необовʼязково', 'optional')}</i></span><textarea name="note" rows="3" maxlength="1000" placeholder={x('Що турбує, зручний час або вік дитини', 'What bothers you, a good time, or your child’s age')}></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="t" value="" />
+        <Button type="submit">{x('Надіслати заявку', 'Send request')}</Button>
+        <p class="fine">{x('Адміністратор зателефонує в робочий час. Номер потрібен лише для запису.', 'Our administrator will call during opening hours. We use your number only to book your visit.')}</p>
+      </form>
+      <div class="msg" data-done hidden tabindex="-1">
+        <h3 class="h3">{x('Дякуємо, заявку ', 'Thank you, ')}<em>{x('отримали', 'we have it')}</em></h3>
+        <p>{x('Адміністратор зателефонує вам у робочий час і підбере зручний час прийому.', 'Our administrator will call you during opening hours to find a time for your visit.')}</p>
+      </div>
+      <p class="msg fail" data-fail hidden role="alert">{x('Не вдалося надіслати заявку. Будь ласка, зателефонуйте нам:', 'The request could not be sent. Please call us:')} <a href={`tel:${PHONE}`}>{PHONE_SHOWN}</a></p>
+    </div>
+  </div>
+</section>
+
+<Faq lang={lang} />
+<Place lang={lang} />
+
+<style>
+  .rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .rows li { display: grid; gap: .35rem 2rem; padding: clamp(1.25rem, 2.5vw, 2rem) 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .rows li { grid-template-columns: 12rem 1fr 1fr; align-items: baseline; } }
+  .k { font-size: .9375rem; color: var(--grey); }
+  .v { font: 700 clamp(1.5rem, 1rem + 1.8vw, 2.5rem)/1.1 var(--font-display); letter-spacing: -.025em; text-decoration: none; overflow-wrap: anywhere; }
+  a.v:hover { color: var(--red); }
+  .s { color: var(--ink-2); }
+  .hours { display: grid; gap: .2rem; }
+  .hours :global(.is-today) { font-weight: 600; color: var(--ink); }
+  .form { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 1000px) { .form { grid-template-columns: .9fr 1.1fr; gap: clamp(3rem, 6vw, 6rem); } }
+  .say { display: grid; gap: 1.5rem; justify-items: start; }
+  .notes { width: 100%; max-width: 30rem; }
+  .notes li { border-color: rgb(21 21 21 / .18); }
+  .card { background: #fff; border-radius: var(--r); padding: clamp(1.25rem, 3vw, 2.5rem); }
+  form { display: grid; gap: 1.25rem; justify-items: start; }
+  label { display: grid; gap: .45rem; width: 100%; }
+  label span { font-weight: 600; }
+  label i { font-style: normal; font-weight: 400; color: var(--grey); }
+  input, textarea { width: 100%; font: inherit; font-size: 1.0625rem; color: var(--ink); background: var(--paper); border: 1px solid transparent; border-radius: .75rem; padding: .85rem 1rem; transition: border-color .15s, background-color .15s; }
+  textarea { resize: vertical; min-height: 6.5rem; }
+  input::placeholder, textarea::placeholder { color: var(--grey); }
+  input:focus, textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
+  form.tried input:invalid { border-color: var(--red); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .fine { font-size: .9375rem; color: var(--grey); }
+  form [data-slot="button"] { margin-top: .25rem; }
+  @media (max-width: 640px) { form [data-slot="button"] { width: 100%; } }
+  .msg { display: grid; gap: 1rem; }
+  .msg:focus { outline: none; }
+  .msg p { color: var(--ink-2); font-size: 1.0625rem; }
+  .fail { display: block; margin-top: 1.25rem; color: var(--red-deep); font-weight: 600; }
+  .fail[hidden], .msg[hidden] { display: none; }
+  .fail a { white-space: nowrap; }
+</style>

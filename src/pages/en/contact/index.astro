@@ -1,0 +1,8 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Contact from '../../../components/pages/Contact.astro';
+import { dentistSchema, faqSchema } from '../../../lib/site';
+---
+<Base lang="en" page="contact/" title="Contact and booking · Sladent · Prydatko Family Dentistry · Ternopil" description="Book at Sladent: +380 97 935 15 35. 8 Zluky Avenue, Ternopil. Weekdays 9:00 to 20:00, Saturday 10:00 to 15:00." schema={[dentistSchema, faqSchema('en')]}>
+  <Contact lang="en" />
+</Base>

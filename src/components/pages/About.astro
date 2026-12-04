@@ -1,0 +1,86 @@
+---
+// The clinic's story: who started it, how it grew, why people come back. One team photo, one video, one patient line.
+import PageHead from '../blocks/PageHead.astro';
+import Book from '../blocks/Book.astro';
+import Place from '../blocks/Place.astro';
+import Icon from '../Icon.astro';
+import { path, review, type Lang } from '../../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+// The quote is set very large, so only its first sentence is shown
+const q = review('oleh', lang);
+
+const values: [string, string][] = [
+  [x('Сімейна клініка', 'A family clinic'), x('Клініку заснувала родина лікарів Придатко, і вона досі працює тут щодня. Багато пацієнтів приходять до нас усією сімʼєю роками.', 'The Prydatko family of dentists founded the clinic and still works here every day. Many patients have come with their whole family for years.')],
+  [x('Пояснюємо все', 'We explain everything'), x('Перед лікуванням лікар пояснює, що і навіщо робитиме, а після радить, як доглядати за зубами.', 'Before treatment the doctor explains what will be done and why, and afterwards tells you how to care for your teeth.')],
+  [x('Діти без страху', 'Children without fear'), x('Дітей лікуємо з трьох років і не поспішаємо. Поки ви чекаєте, є ігри й мультики про Зубчика.', 'We treat children from age three and take our time. While you wait, there are games and cartoons about Zubchyk the tooth.')],
+  [x('Усе в одній клініці', 'Everything in one place'), x('Лікування, гігієна, естетика, ортодонтія, хірургія та імплантація. Не треба шукати різних лікарів по місту.', 'Fillings, hygiene, aesthetics, orthodontics, surgery and implants. No need to look for different doctors around the city.')],
+  [x('Зручний графік', 'Convenient hours'), x('У будні працюємо до 20:00, у суботу до 15:00, тож на прийом можна прийти після роботи.', 'We are open until 8 pm on weekdays and until 3 pm on Saturday, so you can come after work.')],
+  [x('Велика команда', 'A big team'), x('Лікарі, асистенти, медсестри й адміністратори, які знають пацієнтів на імʼя.', 'Doctors, assistants, nurses and administrators who know patients by name.')],
+];
+---
+<PageHead
+  lead={x('Sladent це стоматологія родини Придатко на просп. Злуки, 8 у Тернополі. Один з пацієнтів лікується у Ярослава Григоровича ще з 90-х.', 'Sladent is the Prydatko family dental clinic at 8 Zluky Avenue in Ternopil. One patient has seen Dr. Yaroslav Prydatko since the 1990s.')}
+  img={{ src: '/images/photos/team-sofa-2.jpg', w: 2000, h: 1333, alt: x('Уся команда Sladent у клініці', 'The whole Sladent team at the clinic'), pos: '50% 40%' }}>
+  <Fragment slot="title">{x('Родинна клініка ', 'A family clinic ')}<em>{x('з 2008 року', 'since 2008')}</em></Fragment>
+</PageHead>
+
+<section class="sec" aria-labelledby="story-t">
+  <div class="wrap split">
+    <div class="rv">
+      <h2 class="h2" id="story-t">{x('Як усе ', 'How it ')}<em>{x('починалося', 'started')}</em></h2>
+      <div class="prose">
+        <p>{x('Стоматологію родини Придатко заснував у 2008 році Ярослав Григорович Придатко. Сюди від початку приходили цілими родинами, і багато сімей лікуються тут досі.', 'Prydatko Family Dentistry was founded in 2008 by Dr. Yaroslav Prydatko. Whole families have come here from the start, and many still do.')}</p>
+        <p>{x('Клініка росла, і разом з нею зросла команда. Сьогодні з Ярославом Григоровичем працюють Юрій Ярославович і Світлана Карлівна Придатко, інші лікарі, ортодонт, асистенти, медсестри й адміністратори.', 'The clinic grew and so did the team. Today Dr. Yaroslav Prydatko works with Dr. Yurii Prydatko and Dr. Svitlana Prydatko, other dentists, an orthodontist, assistants, nurses and administrators.')}</p>
+        <p>{x('Sladent це сучасна назва тієї самої родинної клініки. Ті самі люди, той самий підхід.', 'Sladent is the modern name of the same family clinic. The same people and the same care.')}</p>
+      </div>
+      <a class="go" href={path(lang, 'team/')}>{x('Лікарі та команда', 'Doctors and team')}<Icon name="arrow" /></a>
+    </div>
+    <div class="ph vid rv"><video data-loop muted loop playsinline preload="none" poster="/videos/team-poster.jpg" width="720" height="1280" aria-label={x('Команда Sladent у клініці', 'The Sladent team at the clinic')}><source src="/videos/team.mp4" type="video/mp4" /></video></div>
+  </div>
+</section>
+
+<section class="sec sec--wall" aria-labelledby="val-t">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h2" id="val-t">{x('Як ми ', 'How we ')}<em>{x('працюємо', 'work')}</em></h2></div>
+    <ol class="vals">
+      {values.map(([h, p], i) => <li class="rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3 class="h3">{h}</h3><p>{p}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="q-t">
+  <div class="wrap">
+    <h2 class="sr" id="q-t">{x('Що кажуть пацієнти', 'What patients say')}</h2>
+    <figure class="big rv">
+      <blockquote><p>«{q.text.split('. ')[0].replace('-', '\u2011')}.»</p></blockquote>
+      <figcaption>{q.name}, {x('відгук на Google', 'Google review, translated')}. <a class="go" href={path(lang, 'reviews/')}>{x('Усі відгуки', 'All reviews')}<Icon name="arrow" /></a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<Book lang={lang} />
+<Place lang={lang} />
+
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .split { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1.1fr .9fr; gap: clamp(3rem, 7vw, 7rem); } }
+  .split > div:first-child { display: grid; gap: 1.5rem; justify-items: start; }
+  .prose { display: grid; gap: 1rem; max-width: 40rem; color: var(--ink-2); font-size: 1.125rem; }
+  .vid { aspect-ratio: 4 / 5; max-width: 30rem; width: 100%; justify-self: end; }
+  .vid video { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 899px) { .vid { justify-self: start; } }
+
+  .vals { list-style: none; padding: 0; display: grid; gap: 2.5rem clamp(2rem, 4vw, 4rem); }
+  @media (min-width: 700px) { .vals { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .vals { grid-template-columns: repeat(3, 1fr); } }
+  .vals li { padding-top: 1.25rem; border-top: 1px solid rgb(21 21 21 / .2); display: grid; gap: .6rem; align-content: start; }
+  .n { font: 400 italic 1.25rem/1 var(--serif); font-variant-numeric: lining-nums; color: var(--ink-2); }
+  .vals p { color: var(--ink-2); }
+
+  .big { margin: 0; }
+  .big p { max-width: 24ch; font: 700 clamp(1.9rem, 1rem + 3vw, 3.75rem)/1.08 var(--font-display); letter-spacing: -.03em; }
+  .big figcaption { margin-top: 1.5rem; color: var(--grey); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+  .big figcaption .go { color: var(--ink); }
+</style>

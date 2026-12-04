@@ -1,0 +1,29 @@
+---
+// Ported from the shadcn/ui button (ui.shadcn.com, style new-york-v4): the same variant names, states and
+// data-slot attributes, without React. Re-skinned to docs/style.md: Fixel, pill shape, no shadow, clinic red.
+// Renders a link when given href, otherwise a button.
+interface Props {
+  variant?: 'default' | 'outline' | 'link';
+  size?: 'default' | 'sm';
+  href?: string;
+  class?: string;
+  [attr: string]: unknown;
+}
+const { variant = 'default', size = 'default', href, class: extra = '', ...rest } = Astro.props;
+
+const base =
+  'inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full font-sans font-semibold whitespace-nowrap no-underline ' +
+  'transition-[background-color,color,border-color,translate] duration-150 outline-none active:translate-y-px ' +
+  'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40 focus-visible:ring-offset-2 ' +
+  'disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 ' +
+  '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-5';
+const variants = {
+  default: 'bg-red text-white hover:bg-red-deep',
+  outline: 'border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white',
+  link: 'text-ink underline decoration-1 underline-offset-4 hover:text-red',
+};
+const sizes = { default: 'h-14 px-7 text-[1.0625rem]', sm: 'h-11 px-[1.1rem] text-base' };
+const cls = [base, variants[variant], variant === 'link' ? '' : sizes[size], extra].join(' ');
+const Tag = href ? 'a' : 'button';
+---
+<Tag data-slot="button" data-variant={variant} data-size={size} href={href} class={cls} {...rest}><slot /></Tag>

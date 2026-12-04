@@ -1,0 +1,33 @@
+---
+// Where the clinic is: the address as the heading, the building, the map, and the way there.
+import Icon from '../Icon.astro';
+import { t, MAPS_ROUTE, type Lang } from '../../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+const T = t[lang];
+---
+<section class="sec place" aria-labelledby="place-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--row rv">
+      <h2 class="h2" id="place-title">{x('Просп. Злуки, 8,', '8 Zluky Avenue,')} <em>{x('Тернопіль', 'Ternopil')}</em></h2>
+      <div class="info">
+        <p class="lead">{x('Біля клініки є безкоштовна парковка для пацієнтів. Сюди зручно доїхати і громадським транспортом.', 'There is free parking for patients next to the clinic. It is also easy to reach by public transport.')}</p>
+        <a class="go" href={MAPS_ROUTE} rel="noopener" target="_blank">{x('Прокласти маршрут', 'Get directions')}<Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="ph rv"><img src="/images/photos/clinic-outside.jpg" srcset="/images/photos/clinic-outside-800.jpg 800w, /images/photos/clinic-outside.jpg 1800w" sizes="(max-width: 900px) 100vw, 40vw" width="1800" height="2149" alt={x('Команда Sladent біля входу в клініку на просп. Злуки, 8', 'The Sladent team outside the clinic at 8 Zluky Avenue')} loading="lazy" /></div>
+      <div class="ph rv map"><iframe src="https://www.google.com/maps?q=%D0%BF%D1%80%D0%BE%D1%81%D0%BF.+%D0%97%D0%BB%D1%83%D0%BA%D0%B8+8,+%D0%A2%D0%B5%D1%80%D0%BD%D0%BE%D0%BF%D1%96%D0%BB%D1%8C&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={x(`Sladent на карті: ${T.addr1}, ${T.city}`, `Sladent on the map: ${T.addr1}, ${T.city}`)} allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .info { display: grid; gap: 1rem; justify-items: start; }
+  .pair { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .pair { grid-template-columns: .8fr 1.2fr; gap: 1.25rem; } }
+  .pair .ph { aspect-ratio: 4 / 5; }
+  .map { aspect-ratio: auto !important; min-height: 22rem; }
+  .map iframe { border: 0; filter: grayscale(.35) sepia(.12); }
+  @media (max-width: 899px) { .pair .ph { aspect-ratio: 4 / 3; } }
+</style>

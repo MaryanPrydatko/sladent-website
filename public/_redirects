@@ -1,0 +1,13 @@
+# Old page addresses from the hand-built site (2026-10) now live in folders.
+/index.html             /                 301
+/services.html          /services/        301
+/team.html              /team/            301
+/about.html             /about/           301
+/reviews.html           /reviews/         301
+/contact.html           /contact/         301
+/en/index.html          /en/              301
+/en/services.html       /en/services/     301
+/en/team.html           /en/team/         301
+/en/about.html          /en/about/        301
+/en/reviews.html        /en/reviews/      301
+/en/contact.html        /en/contact/      301

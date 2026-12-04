@@ -1,0 +1,52 @@
+---
+// Doctors first, each with what they do and a patient's words where we have them; then the people around them.
+import PageHead from '../blocks/PageHead.astro';
+import People from '../blocks/People.astro';
+import Book from '../blocks/Book.astro';
+import { DOCTORS, STAFF, review, type Lang } from '../../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+const by = x('відгук на Google', 'Google review, translated');
+
+const doctors = DOCTORS.map((d) => {
+  const q = d.quote ? review(d.quote, lang) : null;
+  return { file: d.file, name: d[lang][0], role: d[lang][1], note: d[lang][2] || undefined, quote: q ? { text: q.text, by: `${q.name}, ${by}` } : undefined };
+});
+const staff = STAFF.map((s) => ({ file: s.file, name: s[lang][0], role: s[lang][1] }));
+---
+<PageHead lead={x('Лікарі і команда, яка зустріне вас на рецепції, підготує кабінет і буде поруч під час прийому.', 'Our doctors and the team who will greet you at reception, prepare the room and stay with you during your visit.')}>
+  <Fragment slot="title">{x('Лікарі ', 'Doctors ')}<em>{x('та команда', 'and team')}</em></Fragment>
+</PageHead>
+
+<section class="sec" aria-label={x('Лікарі', 'Doctors')}>
+  <div class="wrap"><People people={doctors} /></div>
+</section>
+
+<section class="sec sec--wall" aria-labelledby="staff-t">
+  <div class="wrap">
+    <div class="sec-head sec-head--row rv">
+      <h2 class="h2" id="staff-t">{x('Поруч ', 'Beside ')}<em>{x('з лікарем', 'the doctor')}</em></h2>
+      <p class="lead">{x('Асистенти, медсестри й адміністратори. Вони записують вас на прийом, готують інструменти і допомагають лікарю.', 'Assistants, nurses and administrators. They book your visit, prepare the instruments and assist the doctor.')}</p>
+    </div>
+    <People people={staff} small />
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="all-t">
+  <div class="wrap split">
+    <div class="ph shot rv"><img src="/images/photos/team-vertical.jpg" srcset="/images/photos/team-vertical-700.jpg 700w, /images/photos/team-vertical.jpg 1400w" sizes="(max-width: 900px) 100vw, 45vw" width="1400" height="2100" alt={x('Уся команда Sladent разом', 'The whole Sladent team together')} loading="lazy" /></div>
+    <div class="rv">
+      <h2 class="h2" id="all-t">{x('Уся команда ', 'The whole ')}<em>{x('разом', 'team')}</em></h2>
+      <p class="lead">{x('Велика команда означає, що вас приймуть швидко, а лікар матиме поруч асистента на кожному прийомі.', 'A big team means you are seen quickly and your doctor has an assistant at every visit.')}</p>
+    </div>
+  </div>
+</section>
+
+<Book lang={lang} />
+
+<style>
+  .split { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .split { grid-template-columns: .8fr 1fr; gap: clamp(3rem, 7vw, 7rem); } }
+  .split .lead { margin-top: 1.25rem; }
+  .shot { aspect-ratio: 4 / 5; }
+</style>

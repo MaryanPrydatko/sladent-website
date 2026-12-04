@@ -1,0 +1,25 @@
+---
+// 404: say so plainly and offer the two places people usually want.
+import Button from '../ui/Button.astro';
+import { t, BOOK, path, type Lang } from '../../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+---
+<section class="nf" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">404</p>
+    <h1 class="h1" id="page-title">{x('Такої сторінки ', 'This page ')}<em>{x('немає', 'doesn’t exist')}</em></h1>
+    <p class="lead">{x('Можливо, посилання застаріло. Почніть з головної або запишіться на прийом.', 'The link may be out of date. Start from the home page or book an appointment.')}</p>
+    <div class="act">
+      <Button href={BOOK(lang)}>{t[lang].bookLong}</Button>
+      <Button variant="outline" href={path(lang, '')}>{x('На головну', 'Home')}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nf { padding-block: clamp(4rem, 10vw, 9rem); }
+  .wrap { display: grid; gap: 1.5rem; justify-items: start; }
+  .big { font: 400 italic clamp(6rem, 3rem + 12vw, 14rem)/.8 var(--serif); font-variant-numeric: lining-nums; color: var(--wall); }
+  .act { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+</style>

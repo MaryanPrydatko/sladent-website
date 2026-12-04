@@ -1,0 +1,196 @@
+---
+// Home: a few sections after the hero, led by people. What we treat, why people stay (one
+// photo, four reasons), one result, all the doctors, a patient's words, and a full-width photo of the team to close.
+import Hero from '../home/Hero.astro';
+import BeforeAfter from '../blocks/BeforeAfter.astro';
+import Icon from '../Icon.astro';
+import Button from '../ui/Button.astro';
+import People from '../blocks/People.astro';
+import { t, RATING, BOOK, IG, MAPS_ROUTE, PHONE, PHONE_SHOWN, DOCTORS, path, review, type Lang } from '../../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+const svc = (a: string) => path(lang, 'services/') + '#' + a;
+
+const services: [string, string, string][] = [
+  ['implants', x('Імплантація', 'Implants'), x('Від одного зуба до всього ряду на шести імплантах.', 'From a single tooth to a full arch on six implants.')],
+  ['cosmetic', x('Естетика і відбілювання', 'Aesthetics and whitening'), x('Відбілювання Magic Smile, вініри, цирконієві коронки.', 'Magic Smile whitening, veneers, zirconia crowns.')],
+  ['general', x('Лікування зубів', 'Fillings and root canals'), x('Карієс, пломби, канали під мікроскопом.', 'Cavities, fillings, root canals under a microscope.')],
+  ['orthodontics', x('Ортодонтія', 'Orthodontics'), x('Брекети й елайнери для дітей і дорослих.', 'Braces and aligners for children and adults.')],
+  ['pediatric', x('Дитяча стоматологія', 'Children’s dentistry'), x('Діти з трьох років, без поспіху і страху.', 'From age three, calmly and without fear.')],
+  ['hygiene', x('Гігієна', 'Hygiene'), x('Професійна чистка і догляд за яснами.', 'Professional cleaning and gum care.')],
+];
+
+const why = [
+  { title: x('Сімейна клініка з 2008 року', 'A family clinic since 2008'), p: x('Клініку заснувала родина лікарів Придатко, і вона досі працює тут щодня. Багато пацієнтів приходять до нас усією сімʼєю роками.', 'The Prydatko family of dentists founded the clinic and still works here every day. Many patients have come with their whole family for years.') },
+  { title: x('Спершу пояснюємо', 'We explain first'), p: x('Перед лікуванням лікар показує знімок, пояснює, що і навіщо робитиме, а після радить, як доглядати за зубами.', 'Before treatment the doctor shows you the scan and explains what will be done and why, and afterwards tells you how to care for your teeth.') },
+  { title: x('Діти без страху', 'Children without fear'), p: x('Дітей лікуємо з трьох років і не поспішаємо. Поки ви чекаєте, є ігри й мультики про Зубчика.', 'We treat children from age three and take our time. While you wait, there are games and cartoons about Zubchyk the tooth.'), link: ['/kids/', x('Ігри та мультики', 'Games and cartoons')] },
+  { title: x('Після роботи теж можна', 'After work is fine too'), p: x('У будні працюємо до 20:00, у суботу до 15:00. Наталія Сергіївна на рецепції підбере зручний час.', 'We are open until 8 pm on weekdays and until 3 pm on Saturday. Nataliia at reception will find a time that suits you.'), status: true },
+];
+
+const docs = DOCTORS.map((d) => ({ file: d.file, name: d[lang][0], role: d[lang][1] }));
+const quote = review('tati', lang);
+---
+<Hero lang={lang} />
+
+<section class="sec" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="tag rv"><span>{x('Послуги', 'Services')}</span><a class="go" href={path(lang, 'services/')}>{x('Усі послуги', 'All services')}<Icon name="arrow" /></a></div>
+    <div class="head row rv">
+      <h2 class="h2" id="svc-title">{x('Від огляду ', 'From a check-up ')}<em>{x('до нових зубів', 'to new teeth')}</em></h2>
+      <p class="lead">{x('Усе в одній клініці, у лікарів, які знають вашу історію.', 'Everything in one clinic, with doctors who know your history.')}</p>
+    </div>
+    <ul class="svc">
+        {services.map(([id, name, line], i) => (
+          <li class="rv"><a href={svc(id)}><span class="i">({String(i + 1).padStart(2, '0')})</span><span class="n">{name}</span><span class="l">{line}</span><span class="a" aria-hidden="true"><Icon name="arrow" /></span></a></li>
+        ))}
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--wall" aria-labelledby="why-title">
+  <div class="wrap why">
+    <div class="ph rv"><img src="/images/photos/work-9368-800.jpg" srcset="/images/photos/work-9368-800.jpg 800w, /images/photos/work-9368.jpg 1600w" sizes="(max-width: 900px) 100vw, 40vw" width="800" height="1067" alt={x('Лікар Sladent розглядає знімок зубів на екрані', 'A Sladent doctor studying a dental scan on screen')} loading="lazy" /></div>
+    <div>
+    <div class="tag rv"><span>{x('Чому ми', 'Why us')}</span><a class="go" href={path(lang, 'about/')}>{x('Про клініку', 'About the clinic')}<Icon name="arrow" /></a></div>
+    <div class="head rv">
+      <h2 class="h2" id="why-title">{x('Чому до нас ', 'Why patients ')}<em>{x('повертаються', 'come back')}</em></h2>
+      <p class="lead">{x('Часто цілими родинами і роками.', 'Often as whole families, and for years.')}</p>
+    </div>
+    <ol>
+      {why.map((c, i) => (
+        <li class="rv">
+          <span class="num" aria-hidden="true">({String(i + 1).padStart(2, '0')})</span>
+          <div>
+            <h3>{c.title}</h3>
+            <p>{c.p}</p>
+            {c.status && <p class="now" data-status>{x('У будні з 9:00 до 20:00, у суботу з 10:00 до 15:00.', 'Weekdays 9:00 to 20:00, Saturday 10:00 to 15:00.')}</p>}
+            {c.link && <a class="go" href={c.link[0]}>{c.link[1]}<Icon name="arrow" /></a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="res-title">
+  <div class="wrap">
+    <div class="res">
+      <div class="rv">
+        <h2 class="h2" id="res-title">{x('Відбілювання ', 'Whitening ')}<em>{x('за один візит', 'in one visit')}</em></h2>
+        <p class="lead">{x('Ті самі зуби до і після відбілювання Magic Smile, з нашого Instagram. Лікар заздалегідь скаже, чого чекати саме у вашому випадку.', 'The same teeth before and after Magic Smile whitening, from our Instagram. The doctor will tell you beforehand what to expect in your case.')}</p>
+        <div class="links">
+          <a class="go" href={svc('cosmetic')}>{x('Естетика і відбілювання', 'Aesthetics and whitening')}<Icon name="arrow" /></a>
+          <a class="go" href={IG} rel="noopener" target="_blank">Instagram<Icon name="arrow" /></a>
+        </div>
+      </div>
+      <BeforeAfter lang={lang} />
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="doc-title">
+  <div class="wrap">
+    <div class="tag rv"><span>{x('Лікарі', 'Doctors')}</span><a class="go" href={path(lang, 'team/')}>{x('Лікарі й команда', 'Doctors and team')}<Icon name="arrow" /></a></div>
+    <div class="head row rv">
+      <h2 class="h2" id="doc-title">{x('Лікарі родини ', 'The Prydatko ')}<em>{x('Придатко', 'family')}</em>{x(' і їхні колеги', ' and colleagues')}</h2>
+      <p class="lead">{x('Кожен у своїй справі.', 'Each in their own field.')}</p>
+    </div>
+    <People people={docs} />
+  </div>
+</section>
+
+<section class="sec voice" aria-labelledby="voice-title">
+  <div class="wrap">
+    <div class="tag rv"><span id="voice-title">{x('Відгуки', 'Reviews')}</span><a class="go" href={path(lang, 'reviews/')}>{x('Усі відгуки', 'All reviews')}<Icon name="arrow" /></a></div>
+    <figure class="big rv">
+      <blockquote><p>{x('«Перевірено ', '“Trusted by ')}<em>{x('всією сімʼєю', 'our whole family')}</em>{x(' вже впродовж не одного десятка років.»', ' for more than a decade.”')}</p></blockquote>
+      <figcaption>
+        <span>{quote.name}, {x('відгук на Google', 'Google review')}</span>
+        <span class="score"><b>{lang === 'uk' ? RATING.uk : RATING.en}</b>{x(`з 5, ${RATING.count} відгуки`, `out of 5, ${RATING.count} reviews`)}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="end-title">
+  <div class="wrap say rv">
+    <h2 id="end-title">{x('Запишіться ', 'Book ')}<em>{x('на прийом', 'a visit')}</em></h2>
+    <div class="act">
+      <p class="now" data-status>{x('У будні з 9:00 до 20:00, у суботу з 10:00 до 15:00.', 'Weekdays 9:00 to 20:00, Saturday 10:00 to 15:00.')}</p>
+      <Button href={BOOK(lang)}>{t[lang].bookLong}</Button>
+      <a class="call" href={`tel:${PHONE}`}>{x('або', 'or')} {PHONE_SHOWN}</a>
+      <p class="where">{t[lang].addr1}, {t[lang].city}. <a class="go" href={MAPS_ROUTE} rel="noopener" target="_blank">{x('Прокласти маршрут', 'Get directions')}<Icon name="arrow" /></a></p>
+    </div>
+  </div>
+  <div class="pic"><img src="/images/photos/team-sofa.jpg" srcset="/images/photos/team-sofa-800.jpg 800w, /images/photos/team-sofa-1400.jpg 1400w, /images/photos/team-sofa.jpg 2400w" sizes="100vw" width="2400" height="1600" alt={x('Команда Sladent у клініці', 'The Sladent team at the clinic')} loading="lazy" /></div>
+</section>
+
+<style>
+  /* Each section opens on a thin rule: its name on the left, where to read more on the right */
+  .tag { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: .9rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid rgb(21 21 21 / .2); font-size: .9375rem; color: var(--ink-2); }
+  .tag .go { font-size: .9375rem; }
+  .head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  @media (min-width: 900px) { .head.row { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 3rem; } }
+
+  .svc { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .svc li { border-bottom: 1px solid var(--line); }
+  .svc a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .3rem 1.25rem; padding: clamp(1.25rem, 2.4vw, 1.75rem) 0; text-decoration: none; transition: padding .35s cubic-bezier(.2, .7, .2, 1); }
+  .i { font-size: .875rem; color: var(--grey); align-self: start; padding-top: .5rem; }
+  .n { font: 700 clamp(1.5rem, 1rem + 1.8vw, 2.5rem)/1.05 var(--font-display); letter-spacing: -.025em; }
+  .l { grid-column: 2; color: var(--ink-2); font-size: 1rem; }
+  .a { grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line); transition: background-color .25s, color .25s, rotate .35s; }
+  .a :global(svg) { width: 1.2rem; height: 1.2rem; }
+  .svc a:hover { padding-inline: .75rem; }
+  .svc a:hover .a { background: var(--red); color: #fff; border-color: var(--red); rotate: -45deg; }
+
+  /* Why us: one real photo beside four numbered reasons, ruled like the services list */
+  .why { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 900px) { .why { grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 6vw, 6rem); } .why .ph { position: sticky; top: calc(var(--hdr) + 1.5rem); } }
+  .why .ph { aspect-ratio: 4 / 5; }
+  /* Phones: label and heading first, then the photo, then the list */
+  @media (max-width: 899px) { .why { gap: 0; } .why > div:not(.ph) { display: contents; } .why .ph { order: 1; aspect-ratio: 4 / 3; margin-bottom: 2rem; } .why ol { order: 2; } }
+  .why ol { list-style: none; padding: 0; border-top: 1px solid rgb(21 21 21 / .2); }
+  .why li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-bottom: 1px solid rgb(21 21 21 / .2); }
+  .why li > div { display: grid; gap: .75rem; justify-items: start; }
+  .num { font: 400 italic 1.25rem/1.5 var(--serif); font-variant-numeric: lining-nums; color: var(--ink-2); }
+  .why h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.1; letter-spacing: -.03em; }
+  .why li p { color: var(--ink-2); max-width: 46ch; font-size: 1.0625rem; }
+  .why .now { font: 600 1.0625rem/1.3 var(--font-display); color: var(--ink); }
+
+  .res { display: grid; gap: 2.5rem; }
+  @media (min-width: 1100px) { .res { grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: center; } }
+  .res .lead { margin-top: 1.25rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2rem; }
+
+  .big { margin: 0; }
+  .big p { max-width: 20ch; font: 700 clamp(2.1rem, 1rem + 3.6vw, 4.5rem)/1.05 var(--font-display); letter-spacing: -.03em; }
+  .big em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .big figcaption { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; color: var(--grey); }
+  .score { display: inline-flex; align-items: baseline; gap: .5rem; }
+  .score b { font: 700 1.75rem/1 var(--font-display); color: var(--ink); }
+  .big .go { color: var(--ink); }
+
+  /* The close: the one thing to do in the biggest type, then the whole team, full width */
+  .end { background: var(--wall); padding-top: clamp(4.5rem, 9vw, 8.5rem); }
+  .say { display: grid; gap: 2rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 1000px) { .say { grid-template-columns: 1.4fr 1fr; align-items: end; } }
+  .say h2 { font-size: clamp(3rem, 1rem + 7vw, 8.5rem); line-height: .92; letter-spacing: -.045em; }
+  .say em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .now { flex-basis: 100%; font: 600 1.125rem/1.3 var(--font-display); }
+  .call { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .call:hover { color: var(--red); }
+  .where { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; color: var(--ink-2); }
+  .pic { aspect-ratio: 16 / 8; overflow: clip; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  @media (max-width: 640px) { .pic { aspect-ratio: 4 / 3; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pic img { animation: drift linear both; }
+      html .pic img { animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    }
+  }
+  @keyframes drift { from { scale: 1.12; } to { scale: 1; } }
+  @media (max-width: 640px) { .act { width: 100%; } .act :global([data-slot="button"]) { width: 100%; } }
+</style>

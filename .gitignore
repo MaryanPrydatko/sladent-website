@@ -69,3 +69,11 @@ logs
 # Temporary files
 tmp/
 temp/
+
+# Astro
+dist/
+.astro/
+.wrangler/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/

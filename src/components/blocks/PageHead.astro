@@ -1,0 +1,34 @@
+---
+// The top of an inner page: a large heading (slot "title", may hold one <em>), a lead, and optionally one wide photo.
+interface Props { lead?: string; img?: { src: string; w: number; h: number; alt: string; pos?: string; ratio?: string } }
+const { lead, img } = Astro.props;
+---
+<section class="phead" aria-labelledby="page-title">
+  <div class="wrap top">
+    <h1 class="h1 in" id="page-title"><slot name="title" /></h1>
+    {lead && <p class="lead in">{lead}</p>}
+    <slot />
+  </div>
+  {img && (
+    <div class="wrap">
+      <div class="ph shot" style={`aspect-ratio:${img.ratio ?? '16/7'}`}>
+        <img src={img.src} width={img.w} height={img.h} alt={img.alt} style={img.pos ? `object-position:${img.pos}` : undefined} fetchpriority="high" />
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .phead { padding-top: clamp(2.5rem, 7vw, 6rem); padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .top { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .top { grid-template-columns: 1.35fr 1fr; align-items: end; column-gap: 4rem; } .top > :global(:not(h1, .lead)) { grid-column: 1 / -1; } }
+  .shot { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  @media (max-width: 640px) { .shot { aspect-ratio: 4 / 3 !important; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .in { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+    .lead.in { animation-delay: .1s; }
+    .shot img { animation: come 1.3s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes come { from { opacity: 0; transform: scale(1.05); } }
+</style>

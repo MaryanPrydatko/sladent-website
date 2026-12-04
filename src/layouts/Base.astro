@@ -1,0 +1,161 @@
+---
+import '@fontsource/playfair-display/cyrillic-400-italic.css';
+import '@fontsource/playfair-display/latin-400-italic.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import { t, ORIGIN, PHONE, PHONE_SHOWN, EMAIL, IG, BOOK, path, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; page: string; title: string; description: string; schema?: object[]; noindex?: boolean; preload?: string }
+const { lang, page, title, description, schema = [], noindex = false, preload } = Astro.props;
+const T = t[lang];
+const other: Lang = lang === 'uk' ? 'en' : 'uk';
+const here = ORIGIN + path(lang, page);
+const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
+const home = path(lang, '');
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f5f2ec" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={noindex ? ORIGIN + home : here} />
+  {!noindex && <link rel="alternate" hreflang="uk" href={ORIGIN + path('uk', page)} />}
+  {!noindex && <link rel="alternate" hreflang="en" href={ORIGIN + path('en', page)} />}
+  {!noindex && <link rel="alternate" hreflang="x-default" href={ORIGIN + path('uk', page)} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={lang === 'uk' ? 'uk_UA' : 'en_US'} />
+  <meta property="og:site_name" content="Sladent" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ORIGIN + '/images/photos/og.jpg'} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content={here} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/images/icon.ico" />
+  <link rel="apple-touch-icon" href="/images/logo-removebg-preview.png" />
+  <link rel="preload" href="/fonts/fixel/FixelDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/fixel/FixelText-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">{T.skip}</a>
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="brand" href={home}>
+        <img src="/images/logo-192.png" width="48" height="48" alt="" />
+        <span>Sladent<small>{T.brandSub}</small></span>
+      </a>
+      <nav class="nav" aria-label={T.mainNav}>
+        {T.nav.map(([p, label]) => <a href={path(lang, p)} aria-current={p === page ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="tools">
+        <a class="tel" href={`tel:${PHONE}`}>{PHONE_SHOWN}</a>
+        <a class="lang" href={path(other, page)} hreflang={other} aria-label={T.otherLabel}>{T.other}</a>
+        {(page !== '' || noindex) && <Button size="sm" class="book" href={BOOK(lang)}>{T.book}</Button>}
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mmenu" data-open={x('Меню', 'Menu')} data-close={T.close}>
+          <Icon name="menu" class="i-open" /><Icon name="x" class="i-close" /><span class="sr">{x('Меню', 'Menu')}</span>
+        </button>
+      </div>
+    </div>
+    <div class="mmenu" id="mmenu" hidden>
+      <nav class="wrap" aria-label={x('Мобільне меню', 'Mobile menu')}>
+        <a href={home} aria-current={page === '' ? 'page' : undefined}>{T.home}</a>
+        {T.nav.map(([p, label]) => <a href={path(lang, p)} aria-current={p === page ? 'page' : undefined}>{label}</a>)}
+        <div class="mm-btns">
+          <Button href={BOOK(lang)}><Icon name="calendar" />{T.bookLong}</Button>
+          <Button variant="outline" href={`tel:${PHONE}`}><Icon name="phone" />{PHONE_SHOWN}</Button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr-top">
+        <div class="ftr-brand">
+          <img src="/images/logo-removebg-preview.png" width="88" height="88" alt={x('Логотип Sladent, стоматологія родини Придатко', 'Sladent logo, Prydatko Family Dentistry')} loading="lazy" />
+          <p>{T.footerLead}</p>
+        </div>
+        <div><h2>{T.fPages}</h2><ul>{T.nav.map(([p, label]) => <li><a href={path(lang, p)}>{label}</a></li>)}<li><a href="/kids/">{T.fKids}</a></li></ul></div>
+        <div><h2>{T.fContact}</h2><ul><li><a href={`tel:${PHONE}`}>{PHONE_SHOWN}</a></li><li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li><li>{T.addr1}<br />{T.addr2}</li><li><a href={IG} rel="noopener" target="_blank">Instagram</a></li></ul></div>
+        <div><h2>{T.fHours}</h2><ul>{T.hours.map(([d, a, b]) => <li data-days={d}>{a} <span>{b}</span></li>)}</ul></div>
+      </div>
+      <div class="ftr-bottom"><span>{T.copy}</span></div>
+    </div>
+  </footer>
+
+  <nav class="mbar" aria-label={T.quick}>
+    <Button variant="outline" class="h-12 min-w-0 px-3" href={`tel:${PHONE}`}><Icon name="phone" />{T.call}</Button>
+    <Button class="h-12 min-w-0 px-3" href={BOOK(lang)}><Icon name="calendar" />{T.book}</Button>
+  </nav>
+  <script src="../scripts/site.ts"></script>
+</body>
+</html>
+
+<style is:global>
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 60; background: var(--ink); color: #fff; padding: .75rem 1rem; border-radius: 6px; }
+  .skip:focus { top: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  :root { --hdr: 4.75rem; }
+  .hdr { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color 200ms; }
+  .hdr.is-scrolled { border-bottom-color: var(--line); }
+  .hdr-in { display: flex; align-items: center; gap: 1.5rem; height: var(--hdr); }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; flex: none; }
+  .brand img { width: 48px; height: 48px; }
+  .brand span { display: flex; flex-direction: column; font: 700 1.375rem/1 var(--font-display); letter-spacing: -.02em; }
+  .brand small { font: 500 .8125rem/1.2 var(--font-sans); letter-spacing: 0; color: var(--muted); margin-top: .2rem; }
+  .nav { display: flex; gap: .25rem; margin-left: auto; }
+  .nav a { position: relative; padding: .6rem .8rem; text-decoration: none; font-weight: 500; font-size: 1rem; color: var(--ink-2); }
+  .nav a:hover { color: var(--ink); }
+  .nav a[aria-current="page"] { color: var(--ink); }
+  .nav a[aria-current="page"]::after { content: ""; position: absolute; left: .8rem; right: .8rem; bottom: .2rem; height: 2px; background: var(--ink); }
+  .tools { display: flex; align-items: center; gap: .75rem; }
+  .tel { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .tel:hover { color: var(--red); }
+  .lang { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; font-weight: 600; font-size: .875rem; text-decoration: none; border: 1px solid var(--line); }
+  .lang:hover { border-color: var(--ink); }
+  .burger { display: none; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+  .burger svg { width: 1.4rem; height: 1.4rem; }
+  .burger .i-close, .menu-open .burger .i-open { display: none; }
+  .menu-open .burger .i-close { display: block; }
+  .mmenu { border-top: 1px solid var(--line); background: var(--paper); }
+  .mmenu nav { display: flex; flex-direction: column; padding-block: 1rem 1.5rem; }
+  .mmenu nav > a { font: 700 1.75rem/1.1 var(--font-display); letter-spacing: -.02em; padding: .55rem 0; text-decoration: none; }
+  .mmenu nav > a[aria-current="page"] { color: var(--red); }
+  .mm-btns { display: grid; gap: .6rem; margin-top: 1.25rem; }
+
+  @media (max-width: 1100px) { .nav { display: none; } .burger { display: grid; } .tools { margin-left: auto; } }
+  @media (max-width: 640px) { :root { --hdr: 4rem; } .tel, .hdr .book { display: none; } .brand small { display: none; } }
+
+  .ftr { background: var(--ink); color: #e9e9e7; padding: clamp(3rem, 6vw, 5rem) 0 calc(2rem + env(safe-area-inset-bottom)); }
+  .ftr a { text-decoration: none; }
+  .ftr a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .ftr-top { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 2.5rem; }
+  .ftr-brand img { width: 88px; height: 88px; background: #fff; border-radius: 50%; padding: 6px; }
+  .ftr-brand p { font: 600 1.5rem/1.2 var(--font-display); color: #fff; max-width: 16ch; margin-top: 1.25rem; }
+  .ftr h2 { font: 600 .875rem/1 var(--font-sans); color: #a9a9a6; margin-bottom: 1rem; }
+  .ftr ul { list-style: none; padding: 0; display: grid; gap: .55rem; font-size: 1rem; }
+  .ftr li span { color: #a9a9a6; }
+  .ftr li.is-today { color: #fff; font-weight: 600; }
+  .ftr-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .14); font-size: .875rem; color: #a9a9a6; }
+  @media (max-width: 900px) { .ftr-top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .ftr-top { grid-template-columns: 1fr; } }
+
+  .mbar { display: none; }
+  @media (max-width: 640px) {
+    .mbar { position: fixed; inset: auto 0 0 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+    .show-bar .mbar { transform: none; }
+    .show-bar.at-form .mbar { transform: translateY(110%); }
+    .ftr { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  }
+</style>
