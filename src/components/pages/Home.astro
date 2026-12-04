@@ -12,12 +12,20 @@ const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
 const svc = (a: string) => path(lang, 'services/') + '#' + a;
 
 const services: [string, string, string][] = [
-  ['implants', x('Імплантація', 'Implants'), x('Від одного зуба до всього ряду на шести імплантах.', 'From a single tooth to a full arch on six implants.')],
-  ['cosmetic', x('Естетика і відбілювання', 'Aesthetics and whitening'), x('Відбілювання Magic Smile, вініри, цирконієві коронки.', 'Magic Smile whitening, veneers, zirconia crowns.')],
-  ['general', x('Лікування зубів', 'Fillings and root canals'), x('Карієс, пломби, канали під мікроскопом.', 'Cavities, fillings, root canals under a microscope.')],
+  ['implants', x('Імплантація', 'Implants'), x('Від одного зуба до всього ряду на чотирьох або шести імплантах.', 'From a single tooth to a full arch on four or six implants.')],
+  ['prosthetics', x('Ортопедія', 'Crowns and veneers'), x('Цирконієві коронки, вініри, мости і протези.', 'Zirconia crowns, veneers, bridges and dentures.')],
+  ['general', x('Лікування під мікроскопом', 'Treatment under a microscope'), x('Карієс, пломби, канали під мікроскопом.', 'Cavities, fillings, root canals under a microscope.')],
+  ['surgery', x('Хірургія', 'Oral surgery'), x('Видалення зубів, зокрема зубів мудрості.', 'Extractions, including wisdom teeth.')],
+  ['cosmetic', x('Естетика і відбілювання', 'Aesthetics and whitening'), x('Відбілювання Magic Smile і художня реставрація.', 'Magic Smile whitening and aesthetic restorations.')],
   ['orthodontics', x('Ортодонтія', 'Orthodontics'), x('Брекети й елайнери для дітей і дорослих.', 'Braces and aligners for children and adults.')],
   ['pediatric', x('Дитяча стоматологія', 'Children’s dentistry'), x('Діти з трьох років, без поспіху і страху.', 'From age three, calmly and without fear.')],
-  ['hygiene', x('Гігієна', 'Hygiene'), x('Професійна чистка і догляд за яснами.', 'Professional cleaning and gum care.')],
+  ['hygiene', x('Пародонтологія і гігієна', 'Gum care and hygiene'), x('Лікування ясен і професійна чистка.', 'Gum treatment and professional cleaning.')],
+];
+
+const micro: [string, string][] = [
+  [x('Видно кожен канал', 'Every canal is visible'), x('Під збільшенням лікар бачить вузькі й додаткові канали, які оком легко пропустити, і пролікує їх до кінця.', 'Magnified, the doctor sees narrow and extra canals that are easy to miss by eye, and treats them all the way.')],
+  [x('Зуб частіше вдається зберегти', 'More teeth can be saved'), x('Зуб, який без мікроскопа, можливо, довелося б видалити, часто можна вилікувати.', 'A tooth that might have to come out without a microscope can often be treated instead.')],
+  [x('Тріщини і щілини під пломбами', 'Cracks and gaps under fillings'), x('Мікроскоп показує тріщини й щілини під старими пломбами, тож нова пломба лягає щільно.', 'The microscope shows cracks and gaps under old fillings, so a new filling sits tight.')],
 ];
 
 const why = [
@@ -44,6 +52,29 @@ const quote = review('tati', lang);
           <li class="rv"><a href={svc(id)}><span class="i">({String(i + 1).padStart(2, '0')})</span><span class="n">{name}</span><span class="l">{line}</span><span class="a" aria-hidden="true"><Icon name="arrow" /></span></a></li>
         ))}
     </ul>
+  </div>
+</section>
+
+<section class="sec sec--dark mic" aria-labelledby="mic-title">
+  <div class="wrap">
+    <div class="tag rv"><span>{x('Мікроскоп', 'Microscope')}</span><a class="go" href={svc('general')}>{x('Лікування під мікроскопом', 'Treatment under a microscope')}<Icon name="arrow" /></a></div>
+    <div class="mic-in">
+      <figure class="rv">
+        <div class="ph"><img src="/images/photos/microscope.jpg" width="1080" height="1350" alt={x('Ярослав Григорович Придатко лікує зуб під стоматологічним мікроскопом, поруч асистентка', 'Dr. Yaroslav Prydatko treating a tooth under the dental microscope, with his assistant')} loading="lazy" /></div>
+        <figcaption>{x('Ярослав Григорович Придатко за мікроскопом', 'Dr. Yaroslav Prydatko at the microscope')}</figcaption>
+      </figure>
+      <div>
+        <div class="head rv">
+          <h2 class="h2" id="mic-title">{x('Лікуємо зуби ', 'We treat teeth ')}<em>{x('під мікроскопом', 'under a microscope')}</em></h2>
+          <p class="lead">{x('Стоматологічний мікроскоп у багато разів збільшує зуб. Лікар бачить те, чого не видно оком, і працює точніше.', 'A dental microscope magnifies the tooth many times over. The doctor sees what the eye cannot and works more precisely.')}</p>
+        </div>
+        <ol>
+          {micro.map(([h, p], i) => (
+            <li class="rv"><span class="num" aria-hidden="true">({String(i + 1).padStart(2, '0')})</span><div><h3>{h}</h3><p>{p}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -119,7 +150,7 @@ const quote = review('tati', lang);
     <div class="act">
       <p class="now" data-status>{x('У будні з 9:00 до 20:00, у суботу з 10:00 до 15:00.', 'Weekdays 9:00 to 20:00, Saturday 10:00 to 15:00.')}</p>
       <Button href={BOOK(lang)}>{t[lang].bookLong}</Button>
-      <a class="call" href={`tel:${PHONE}`}>{x('або', 'or')} {PHONE_SHOWN}</a>
+      <Button variant="outline" href={`tel:${PHONE}`} aria-label={`${t[lang].call} ${PHONE_SHOWN}`}><Icon name="phone" />{PHONE_SHOWN}</Button>
       <p class="where">{t[lang].addr1}, {t[lang].city}. <a class="go" href={MAPS_ROUTE} rel="noopener" target="_blank">{x('Прокласти маршрут', 'Get directions')}<Icon name="arrow" /></a></p>
     </div>
   </div>
@@ -158,6 +189,26 @@ const quote = review('tati', lang);
   .why li p { color: var(--ink-2); max-width: 46ch; font-size: 1.0625rem; }
   .why .now { font: 600 1.0625rem/1.3 var(--font-display); color: var(--ink); }
 
+  /* The microscope: the one dark band on the page, so it reads as the thing that sets the clinic apart */
+  .mic .tag { border-top-color: rgb(255 255 255 / .25); color: #c9c9c6; }
+  .mic .go { color: #fff; }
+  .mic .go:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .mic h2, .mic h3 { color: #fff; }
+  .mic .lead { color: #c9c9c6; }
+  .mic-in { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .mic-in { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; } .mic figure { position: sticky; top: calc(var(--hdr) + 2rem); } }
+  .mic figure { margin: 0; }
+  @media (max-width: 899px) { .mic-in { gap: 0; } .mic-in > div { display: contents; } .mic figure { order: 1; margin-bottom: 2rem; } .mic ol { order: 2; } }
+  .mic .ph { aspect-ratio: 4 / 5; background: #222; }
+  .mic .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .mic figcaption { margin-top: .9rem; font-size: .9375rem; color: #a9a9a6; }
+  .mic ol { list-style: none; padding: 0; border-top: 1px solid rgb(255 255 255 / .2); }
+  .mic li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-bottom: 1px solid rgb(255 255 255 / .2); }
+  .mic li > div { display: grid; gap: .75rem; }
+  .mic .num { color: #a9a9a6; }
+  .mic h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.1; letter-spacing: -.03em; }
+  .mic li p { color: #c9c9c6; max-width: 46ch; font-size: 1.0625rem; }
+
   .res { display: grid; gap: 2.5rem; }
   @media (min-width: 1100px) { .res { grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: center; } }
   .res .lead { margin-top: 1.25rem; }
@@ -177,15 +228,13 @@ const quote = review('tati', lang);
   @media (min-width: 1000px) { .say { grid-template-columns: 1.4fr 1fr; align-items: end; } }
   .say h2 { font-size: clamp(3rem, 1rem + 7vw, 8.5rem); line-height: .92; letter-spacing: -.045em; }
   .say em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
-  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
   .now { flex-basis: 100%; font: 600 1.125rem/1.3 var(--font-display); }
-  .call { font-weight: 600; text-decoration: none; white-space: nowrap; }
-  .call:hover { color: var(--red); }
   .where { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; color: var(--ink-2); }
   .pic { aspect-ratio: 16 / 8; overflow: clip; }
   .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
   @media (max-width: 640px) { .pic { aspect-ratio: 4 / 3; } }
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     @supports (animation-timeline: view()) {
       .pic img { animation: drift linear both; }
       html .pic img { animation-timeline: view(); animation-range: entry 0% exit 100%; }

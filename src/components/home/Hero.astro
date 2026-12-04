@@ -3,6 +3,7 @@
 // The face is Yaroslav Hryhorovych, who opened the clinic; the page takes the colour of the wall behind him,
 // so the photo fades into the page instead of sitting in a box. Today's status sits in the sentence (site.ts).
 import Button from '../ui/Button.astro';
+import Icon from '../Icon.astro';
 import { t, PHONE, PHONE_SHOWN, BOOK, type Lang } from '../../lib/site';
 const { lang } = Astro.props as { lang: Lang };
 const T = t[lang];
@@ -16,7 +17,7 @@ const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
       <p class="lead in">{x('Лікуємо дорослих і дітей з трьох років.', 'We treat adults, and children from age three.')} <b data-status>{x('У будні з 9:00 до 20:00, у суботу з 10:00 до 15:00.', 'Weekdays 9:00 to 20:00, Saturday 10:00 to 15:00.')}</b></p>
       <div class="act in" data-cta>
         <Button href={BOOK(lang)}>{T.bookLong}</Button>
-        <a class="call" href={`tel:${PHONE}`}>{x('або', 'or')} {PHONE_SHOWN}</a>
+        <Button variant="outline" href={`tel:${PHONE}`} aria-label={`${T.call} ${PHONE_SHOWN}`}><Icon name="phone" />{PHONE_SHOWN}</Button>
       </div>
       <p class="who in">{x('На фото Ярослав Григорович Придатко, головний і практикуючий лікар. Він відкрив клініку у 2008 році.', 'In the photo, Dr. Yaroslav Prydatko, head doctor and practising dentist. He opened the clinic in 2008.')}</p>
     </div>
@@ -26,9 +27,12 @@ const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
 <style>
   /* The page takes --wall, the colour of the wall behind him (sampled from the photo) */
   .hero { position: relative; background: var(--wall); overflow: clip; }
-  /* The header is see-through over the hero until the page scrolls */
-  :global(html:not(.menu-open) body:has(.hero) .hdr:not(.is-scrolled)), :global(html:not(.menu-open) body:has(.hero) .hdr:not(.is-scrolled) .burger) { background: transparent; }
-  :global(body:has(.hero) main) { margin-top: calc(var(--hdr) * -1); }
+  /* On wide screens the header is see-through over the hero until the page scrolls. On phones it stays one solid
+     colour: Safari tints the status bar from it, and a header that changes colour on scroll makes that tint lag. */
+  @media (min-width: 901px) {
+    :global(html:not(.menu-open) body:has(.hero) .hdr:not(.is-scrolled)), :global(html:not(.menu-open) body:has(.hero) .hdr:not(.is-scrolled) .burger) { background: transparent; }
+    :global(body:has(.hero) main) { margin-top: calc(var(--hdr) * -1); }
+  }
 
   .face { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; aspect-ratio: 960 / 1200; object-fit: cover;
     mask-image: linear-gradient(to right, transparent 0, #000 38%); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); }
@@ -36,19 +40,17 @@ const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
   .say { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; padding-top: calc(var(--hdr) + clamp(2rem, 6vh, 4.5rem)); padding-bottom: clamp(2rem, 6vh, 4rem); }
   .say .h1 { font-size: clamp(2.6rem, 1rem + 4.6vw, 6rem); line-height: .98; max-width: 11ch; }
   .say .h1 em { display: block; font: italic 400 1.08em/1 "Playfair Display", Georgia, serif; letter-spacing: -.02em; margin-top: .06em; }
-  .foot { display: grid; gap: 1.25rem; max-width: 30rem; }
+  .foot { display: grid; gap: 1.25rem; max-width: 34rem; }
   .lead { color: var(--ink-2); }
-  .lead b { font-weight: 600; color: var(--ink); }
-  .act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
-  .call { font-weight: 600; font-size: 1.0625rem; text-decoration: none; white-space: nowrap; }
-  .call:hover { color: var(--red); }
+  .lead b { display: block; font-weight: 600; color: var(--ink); }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
   .who { font-size: .9375rem; color: var(--ink-2); max-width: 34ch; }
 
   @media (max-width: 900px) {
     .hero { display: flex; flex-direction: column-reverse; }
     .face { position: static; width: 100%; height: auto; aspect-ratio: 4 / 5; margin-top: -4rem;
       mask-image: linear-gradient(to bottom, transparent 0, #000 22%); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
-    .say { min-height: 0; padding-top: calc(var(--hdr) + 2rem); padding-bottom: 0; gap: 1.5rem; }
+    .say { min-height: 0; padding-top: 2.5rem; padding-bottom: 0; gap: 1.5rem; }
     .say .h1 { max-width: none; }
     .act :global([data-slot="button"]) { width: 100%; }
     .act { width: 100%; }

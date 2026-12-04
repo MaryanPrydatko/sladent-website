@@ -78,7 +78,7 @@ export const REVIEWS = [
   { id: 'liudmyla', uk: ['Людмила К.', 'Професійні лікарі та привітний персонал. Ірина Василівна чудовий лікар!'], en: ['Liudmyla K.', 'Professional doctors and friendly staff. Iryna Vasylivna is a wonderful doctor!'] },
   { id: 'liuba', uk: ['Люба П.', 'Ходжу в стоматологію Сладент вже 5 років і раджу своїм друзям і рідним.'], en: ['Liuba P.', 'I have been coming to Sladent for 5 years and recommend it to my friends and family.'] },
   { id: 'viktor', uk: ['Віктор М.', 'Гарна клініка. Привітний персонал, досвідчені фахівці, приємна атмосфера, ціни адекватні.'], en: ['Viktor M.', 'A good clinic. Friendly staff, experienced specialists, a pleasant atmosphere and fair prices.'] },
-  { id: 'maksym', uk: ['Святослав Б.', 'Окрема подяка Максиму Петровичу, професіонал своєї справи. Особливо у відновленні форми зубів. Ідеально відновив зуб, крім того все зробив швидко і безболісно.'], en: ['Sviatoslav B.', 'Special thanks to Maksym Petrovych, a true professional, especially at restoring the shape of teeth. He restored my tooth perfectly, quickly and painlessly.'] },
+  { id: 'maksym-t', uk: ['Максим Т.', 'Після тривалого перебування в полоні я повернувся додому і почав відновлювати життя з нуля. Саме тут я отримав не просто якісне лікування, а справжню турботу та розуміння. Окрема величезна подяка лікарю Придатку Ярославу Григоровичу за високий професіоналізм, уважність і людське ставлення.'], en: ['Maksym T.', 'After a long time in captivity I came home and started rebuilding my life from scratch. Here I got not just good treatment but real care and understanding. A special, huge thank you to Dr. Yaroslav Prydatko for his professionalism, attentiveness and humane attitude.'] },
 ] as const;
 export type ReviewId = (typeof REVIEWS)[number]['id'];
 export const review = (id: ReviewId, lang: Lang) => {
@@ -91,7 +91,7 @@ export const DOCTORS = [
   { file: 'yurii-prydatko', uk: ['Юрій Ярославович Придатко', 'Хірург-імплантолог', 'Ставить імпланти, нарощує кістку, робить синус-ліфтинг.'], en: ['Dr. Yurii Prydatko', 'Implant surgeon', 'Implants, bone grafting and sinus lift.'], quote: null },
   { file: 'svitlana-prydatko', uk: ['Світлана Карлівна Придатко', 'Лікар-стоматолог', 'Лікує дорослих і дітей.'], en: ['Dr. Svitlana Prydatko', 'Dentist', 'Treats adults and children.'], quote: 'yuliia-ch' },
   { file: 'iryna-hlova', uk: ['Ірина Іванівна Глова', 'Лікар-ортодонт', 'Брекети, елайнери, прикус у дітей і дорослих.'], en: ['Dr. Iryna Hlova', 'Orthodontist', 'Braces, aligners, bite correction for children and adults.'], quote: null },
-  { file: 'iryna-vasylivna', uk: ['Ірина Василівна', 'Лікар-стоматолог', ''], en: ['Dr. Iryna Vasylivna', 'Dentist', ''], quote: 'liudmyla' },
+  { file: 'iryna-vasylivna', uk: ['Ірина Василівна Вонс', 'Лікар-стоматолог', ''], en: ['Dr. Iryna Vons', 'Dentist', ''], quote: 'liudmyla' },
   { file: 'sofiia-hapii', uk: ['Софія Романівна Гапій', 'Лікар-стоматолог', 'Лікує дорослих і маленьких дітей.'], en: ['Dr. Sofiia Hapii', 'Dentist', 'Treats adults and young children.'], quote: 'ivan' },
 ] as const;
 
