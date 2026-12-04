@@ -38,6 +38,7 @@ export const t = {
     footerLead: 'Сімейна стоматологія в Тернополі з 2008 року.',
     fPages: 'Сторінки', fContact: 'Контакти', fHours: 'Графік', fKids: 'Ігри та мультики для дітей',
     copy: '© 2026 Sladent. Стоматологія родини Придатко',
+    madeBy: 'Сайт зробив Марʼян Придатко',
     quick: 'Швидкі дії', mainNav: 'Основна навігація',
   },
   en: {
@@ -59,6 +60,7 @@ export const t = {
     footerLead: 'Family dentistry in Ternopil since 2008.',
     fPages: 'Pages', fContact: 'Contact', fHours: 'Hours', fKids: 'Games and cartoons for kids',
     copy: '© 2026 Sladent. Prydatko Family Dentistry',
+    madeBy: 'Site by Maryan Prydatko',
     quick: 'Quick actions', mainNav: 'Main navigation',
   },
 } as const;
@@ -91,6 +93,7 @@ export const DOCTORS = [
   { file: 'yaroslav-prydatko', uk: ['Ярослав Григорович Придатко', 'Засновник і головний лікар', 'Лікує зуби, ставить коронки і протези, робить естетичні реставрації.'], en: ['Dr. Yaroslav Prydatko', 'Founder and head doctor', 'Fillings, crowns, dentures and aesthetic restorations.'], quote: 'oleh' },
   { file: 'yurii-prydatko', uk: ['Юрій Ярославович Придатко', 'Хірург-імплантолог', 'Ставить імпланти, нарощує кістку, робить синус-ліфтинг.'], en: ['Dr. Yurii Prydatko', 'Implant surgeon', 'Implants, bone grafting and sinus lift.'], quote: null },
   { file: 'svitlana-prydatko', uk: ['Світлана Карлівна Придатко', 'Лікар-стоматолог', 'Лікує дорослих і дітей.'], en: ['Dr. Svitlana Prydatko', 'Dentist', 'Treats adults and children.'], quote: 'yuliia-ch' },
+  { file: 'khrystyna-prydatko', uk: ['Христина Сергіївна Придатко', 'Лікар-стоматолог', ''], en: ['Dr. Khrystyna Prydatko', 'Dentist', ''], quote: null },
   { file: 'iryna-hlova', uk: ['Ірина Іванівна Глова', 'Лікар-ортодонт', 'Брекети, елайнери, прикус у дітей і дорослих.'], en: ['Dr. Iryna Hlova', 'Orthodontist', 'Braces, aligners, bite correction for children and adults.'], quote: null },
   { file: 'iryna-vasylivna', uk: ['Ірина Василівна Вонс', 'Лікар-стоматолог', ''], en: ['Dr. Iryna Vons', 'Dentist', ''], quote: 'liudmyla' },
   { file: 'sofiia-hapii', uk: ['Софія Романівна Гапій', 'Лікар-стоматолог', 'Лікує дорослих і маленьких дітей.'], en: ['Dr. Sofiia Hapii', 'Dentist', 'Treats adults and young children.'], quote: 'ivan' },

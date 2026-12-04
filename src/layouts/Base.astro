@@ -89,7 +89,7 @@ const home = path(lang, '');
         <div><h2>{T.fContact}</h2><ul><li><a href={`tel:${PHONE}`}>{PHONE_SHOWN}</a></li><li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li><li>{T.addr1}<br />{T.addr2}</li><li><a href={IG} rel="noopener" target="_blank">Instagram</a></li></ul></div>
         <div><h2>{T.fHours}</h2><ul>{T.hours.map(([d, a, b]) => <li data-days={d}>{a} <span>{b}</span></li>)}</ul></div>
       </div>
-      <div class="ftr-bottom"><span>{T.copy}</span></div>
+      <div class="ftr-bottom"><span>{T.copy}</span><span>{T.madeBy}</span></div>
     </div>
   </footer>
 
