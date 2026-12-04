@@ -10,7 +10,7 @@ Website for [Sladent](https://sladent.com/), my family's dental clinic in Ternop
 
 Seven pages in Ukrainian and English: home, services, doctors, about, reviews, contact, and a 404. Every "book" button leads to the booking form on the contact page, which a small Cloudflare Worker sends to the clinic by email. The phone number is one tap away everywhere, and phones get a call and book bar at the bottom.
 
-The content sticks to what the clinic can stand behind: the clinic's own team photos, real cases from its Instagram, and real Google reviews (4.8 from 93). Claims nobody could source were removed.
+The content sticks to what the clinic can stand behind: the clinic's own team photos, real cases from its Instagram, and real Google reviews (4.8 from 94). Claims nobody could source were removed.
 
 `kids/` is a separate app for the waiting room and the chair TV: games, six short cartoons and a sticker album. It has its own styles and links back to the main site.
 
@@ -18,7 +18,7 @@ The content sticks to what the clinic can stand behind: the clinic's own team ph
 
 Astro and Tailwind, built to static pages in `dist/`, served by Cloudflare Workers.
 
-- `src/components/pages/` holds one component per page; the Ukrainian and English routes in `src/pages/` both use them. Shared text, hours, doctors and reviews are in `src/lib/site.ts`.
+- `src/components/pages/` holds one component per page; the Ukrainian and English routes in `src/pages/` both use them. Shared text, hours, doctors and reviews are in `src/lib/site.ts`, the treatments in `src/lib/services.ts`.
 - `src/scripts/site.ts` does the small live parts: the mobile menu, the "open now" status in Kyiv time, the before/after slider, video loops and the booking form. The pages still read fine without it.
 - `worker/index.js` answers `POST /api/booking` and emails the request through Cloudflare Email Service. Everything else is served straight from `dist/`. The recipients are the `BOOKING_TO` secret, not in the repo.
 
@@ -26,9 +26,10 @@ Astro and Tailwind, built to static pages in `dist/`, served by Cloudflare Worke
 
 Most patients find a clinic through search, so the site does the local SEO work:
 
-- Schema.org `Dentist` data with address, opening hours, coordinates and rating, plus an FAQ block on the home page
+- Schema.org `Dentist` data with address, opening hours, coordinates, rating, treatments and doctors, plus an FAQ block on the contact page
 - `hreflang` between the Ukrainian and English pages, with `x-default`
 - `sitemap.xml` and `robots.txt`
+- `llms.txt` and `llms-full.txt` for AI assistants, built from the same data as the pages
 
 [SEO.md](SEO.md) is the plan for everything outside the code, starting with the Google Business Profile.
 

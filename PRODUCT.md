@@ -24,7 +24,7 @@ Sladent is the Prydatko family dental clinic at 8 Zluky Avenue in Ternopil, open
 
 ## Positioning
 
-A family practice run by one family of dentists since 2008, where whole families have been patients for years. One reviewer has seen Dr. Yaroslav Prydatko since the 1990s. Open until 20:00 on weekdays. Children from age three, with the clinic's own games and cartoons (Zubchyk) at /kids/.
+A family practice run by one family of dentists since 2008, where whole families have been patients for years. One reviewer has seen Dr. Yaroslav Prydatko since the 1990s. Root canals under a dental microscope, which the home page gives its own section. Open until 20:00 on weekdays. Children from age three, with the clinic's own games and cartoons (Zubchyk) at /kids/.
 
 ## Operating Context
 
@@ -45,9 +45,11 @@ Visitors find the clinic through Google search and Maps, Instagram, or a relativ
 ## Evidence on Hand
 
 - Team photos: `images/team/`, `images/photos/team-*.jpg`, two team videos in `videos/`.
-- Clinical cases from the clinic's Instagram: whitening before and after, 7 implants and 19 zirconia crowns, a full arch on six implants (X-ray), zirconia crowns.
-- Real Google review excerpts in `src/lib/site.ts` (4.8 from 93, read 15 Oct 2026).
-- No patient counts, success rates, guarantees, certificates or device names. Do not invent any.
+- Clinical cases from the clinic's Instagram: whitening before and after, a full arch on six implants (X-ray), zirconia crowns, crowns on a model.
+- Yaroslav at the dental microscope (`images/photos/microscope.jpg`, a frame from the clinic's Instagram reel).
+- A thank-you letter to the clinic from the Caritas charity (`images/photos/caritas-thanks.jpg`), shown with Maksym T.'s review.
+- Real Google review excerpts in `src/lib/site.ts` (4.8 from 94, checked 4 Dec 2026).
+- No patient counts, success rates, guarantees or device names. Do not invent any. The Caritas thank-you is the one letter on the site.
 
 ## Product Principles
 

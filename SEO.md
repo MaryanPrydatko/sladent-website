@@ -36,9 +36,9 @@ GBP drives **60-70% of local pack** ("near me" / map) results. Without it you ca
    - Category: **Dentist** (primary), Pediatric Dentist, Cosmetic Dentist, Orthodontist (secondary).
    - Hours: Пн-Пт 09:00-20:00, Сб 10:00-15:00.
    - Phone: `+380 (97) 935 1535`.
-   - Website: `https://sladent.com` (or custom domain).
+   - Website: `https://sladent.com`.
    - Description (750 chars): use main keywords naturally — `Сімейна стоматологія в Тернополі з 2008 року. Імплантація, ортодонтія, дитяча стоматологія, естетика. Родина лікарів Придатко.`
-   - Services: add every service from `services.html` as a separate item with description + price range.
+   - Services: add every service from the services page (`sladent.com/services/`) as a separate item with description + price range.
    - Attributes: "Wheelchair accessible", "Online appointments", "Accepts new patients".
 4. Upload **30+ photos**: exterior, interior, equipment, team portraits, before/after smile shots, logo, video tour. Update monthly.
 5. Add a **Google Posts** update every 1-2 weeks (offers, blog snippets, new tech). Posts boost ranking signals.
@@ -57,14 +57,14 @@ How:
 - **Always reply** to every review (positive and negative) within 24 h. Replies are a ranking signal and trust signal.
 - Never buy reviews — Google detects and de-indexes.
 
-Surface reviews on the website too — the Elfsight widget on `reviews.html` already pulls Google reviews; keep it.
+Surface reviews on the website too: the reviews page shows real Google excerpts (kept in `src/lib/site.ts`) and links to the rest on Google. Add new good ones there.
 
 ---
 
 ## Priority 3 — Google Search Console + Analytics
 
 1. Add the property `https://sladent.com` at <https://search.google.com/search-console>.
-2. Verify via HTML tag (paste into `<head>` of `index.html`) or DNS.
+2. Verify via DNS (the domain is on Cloudflare) or an HTML tag in the `<head>` of `src/layouts/Base.astro`.
 3. Submit the sitemap: `https://sladent.com/sitemap.xml`.
 4. Use **URL Inspection** to request indexing of each page once.
 5. Connect **Google Analytics 4** (free) — track which keywords actually convert. Snippet goes in `<head>`.
@@ -144,7 +144,7 @@ Avoid: paid link networks, PBNs, foreign spammy directories. Google penalises.
 ## Priority 7 — Technical (already done — just verify)
 
 The site already has:
-- ✅ HTTPS (Netlify auto)
+- ✅ HTTPS (Cloudflare)
 - ✅ Mobile-responsive
 - ✅ `Dentist` JSON-LD with full schema
 - ✅ `FAQPage` JSON-LD
@@ -167,9 +167,9 @@ To verify:
 Site is live at `https://sladent.com`. To strengthen local SEO further, consider also acquiring `sladent.com.ua` and 301-redirecting it to `sladent.com` — a `.ua` ccTLD pointing here adds a small local-signal boost and protects the brand. Optional, not critical.
 
 Verify:
-- `https://sladent.com` and `https://www.sladent.com` both serve the site (one should 301 to the other).
-- `http://` → `https://` 301 redirect is active (Netlify does this automatically).
-- SSL certificate is valid (Let's Encrypt via Netlify, auto-renews).
+- `https://sladent.com` and `https://www.sladent.com` both serve the site, and canonical tags point to `sladent.com`. A 301 from www to the bare domain is not set up yet.
+- `http://` → `https://` 301 redirect is active (Cloudflare, Always Use HTTPS).
+- SSL certificate is valid (Cloudflare, renews automatically).
 
 ---
 
@@ -197,7 +197,7 @@ Google does not promise rankings, and you cannot pay your way to #1 organic (onl
 - [ ] Audit and update NAP on the 6 listed UA directories
 - [ ] Write the first blog post (e.g., "Скільки коштує імплантація у Тернополі")
 - [ ] Take 20 fresh photos of clinic, team, equipment for GBP
-- [ ] Decide on a custom domain (`sladent.com.ua` recommended)
+- [ ] Optional: buy `sladent.com.ua` and 301 it to `sladent.com`
 
 ---
 

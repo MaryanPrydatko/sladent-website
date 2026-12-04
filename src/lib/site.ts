@@ -1,3 +1,5 @@
+import { services } from './services';
+
 export type Lang = 'uk' | 'en';
 
 export const ORIGIN = 'https://sladent.com';
@@ -6,8 +8,9 @@ export const PHONE_SHOWN = '+380 97 935 15 35';
 export const EMAIL = 'sladent8@gmail.com';
 export const IG = 'https://www.instagram.com/sladent_dentistry_ternopil/';
 export const MAPS = 'https://www.google.com/maps/search/?api=1&query=%D0%BF%D1%80%D0%BE%D1%81%D0%BF.+%D0%97%D0%BB%D1%83%D0%BA%D0%B8+8+%D0%A2%D0%B5%D1%80%D0%BD%D0%BE%D0%BF%D1%96%D0%BB%D1%8C';
-export const MAPS_ROUTE = 'https://www.google.com/maps/dir/?api=1&destination=49.553722,25.593934';
-export const RATING = { uk: '4,8', en: '4.8', count: 93 };
+export const MAPS_ROUTE = 'https://www.google.com/maps/dir/?api=1&destination=49.560683,25.618281';
+export const MAPS_PLACE = 'https://maps.google.com/?cid=6584429939436552178';
+export const RATING = { uk: '4,8', en: '4.8', count: 94 };
 
 export const PAGES = ['', 'services/', 'team/', 'about/', 'reviews/', 'contact/'] as const;
 export type Page = (typeof PAGES)[number];
@@ -107,15 +110,19 @@ export const dentistSchema = {
   url: ORIGIN + '/', logo: ORIGIN + '/images/logo.png', image: ORIGIN + '/images/photos/team-sofa.jpg',
   telephone: PHONE, email: EMAIL, priceRange: '$$', foundingDate: '2008-09-23', currenciesAccepted: 'UAH',
   address: { '@type': 'PostalAddress', streetAddress: 'просп. Злуки, 8', addressLocality: 'Тернопіль', addressRegion: 'Тернопільська область', postalCode: '46010', addressCountry: 'UA' },
-  geo: { '@type': 'GeoCoordinates', latitude: 49.553722, longitude: 25.593934 },
+  geo: { '@type': 'GeoCoordinates', latitude: 49.560683, longitude: 25.618281 },
+  hasMap: MAPS_PLACE,
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '20:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:00', closes: '15:00' },
   ],
   areaServed: { '@type': 'City', name: 'Тернопіль' },
   medicalSpecialty: ['Dentistry', 'Orthodontics', 'PediatricDentistry', 'Implantology', 'Prosthodontics'],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', bestRating: '5', ratingCount: '93' },
-  sameAs: [IG],
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: RATING.en, bestRating: '5', ratingCount: String(RATING.count) },
+  sameAs: [IG, MAPS_PLACE],
+  knowsLanguage: ['uk', 'en'],
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Послуги', itemListElement: services('uk').map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${s.a} ${s.em}`.replace(':', ''), url: `${ORIGIN}/services/#${s.id}` } })) },
+  employee: DOCTORS.map((d) => ({ '@type': 'Person', name: d.uk[0], jobTitle: d.uk[1], image: `${ORIGIN}/images/team/${d.file}.jpg` })),
 };
 
 export const FAQ = {
