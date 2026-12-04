@@ -63,6 +63,8 @@ Surface reviews on the website too: the reviews page shows real Google excerpts 
 
 ## Priority 3 — Google Search Console + Analytics
 
+Done: the domain property `sladent.com` is in Search Console under Maryan's main Google account, sitemap submitted (resubmitted 4 Dec 2026). Bing Webmaster Tools imports the site from Search Console, sitemap submitted 4 Dec 2026. Analytics is not set up.
+
 1. Add the property `https://sladent.com` at <https://search.google.com/search-console>.
 2. Verify via DNS (the domain is on Cloudflare) or an HTML tag in the `<head>` of `src/layouts/Base.astro`.
 3. Submit the sitemap: `https://sladent.com/sitemap.xml`.
@@ -157,8 +159,7 @@ The site already has:
 
 To verify:
 - Run [PageSpeed Insights](https://pagespeed.web.dev/) — aim for 90+ mobile, 95+ desktop.
-- Test Rich Results: <https://search.google.com/test/rich-results> — paste URL, confirm `Dentist` + `FAQPage` show as eligible.
-- Mobile-Friendly Test: <https://search.google.com/test/mobile-friendly>.
+- Test Rich Results: <https://search.google.com/test/rich-results> — paste URL. On 4 Dec 2026 home and contact passed: local business, organisation, review snippets. Google shows FAQ rich results only for government and health sites, so `FAQPage` is not listed there.
 
 ---
 
@@ -167,7 +168,7 @@ To verify:
 Site is live at `https://sladent.com`. To strengthen local SEO further, consider also acquiring `sladent.com.ua` and 301-redirecting it to `sladent.com` — a `.ua` ccTLD pointing here adds a small local-signal boost and protects the brand. Optional, not critical.
 
 Verify:
-- `https://sladent.com` and `https://www.sladent.com` both serve the site, and canonical tags point to `sladent.com`. A 301 from www to the bare domain is not set up yet.
+- `https://www.sladent.com` 301s to `https://sladent.com`, keeping the path and query string (Cloudflare redirect rule).
 - `http://` → `https://` 301 redirect is active (Cloudflare, Always Use HTTPS).
 - SSL certificate is valid (Cloudflare, renews automatically).
 
@@ -190,8 +191,8 @@ Google does not promise rankings, and you cannot pay your way to #1 organic (onl
 
 ## Quick win checklist (do this week)
 
-- [ ] Claim Google Business Profile and start verification
-- [ ] Set up Google Search Console + submit sitemap
+- [x] Claim Google Business Profile and start verification
+- [x] Set up Google Search Console + submit sitemap
 - [ ] Set up Google Analytics 4
 - [ ] Make patient review request card (QR code linking to GBP review URL)
 - [ ] Audit and update NAP on the 6 listed UA directories
@@ -207,6 +208,6 @@ Google does not promise rankings, and you cannot pay your way to #1 organic (onl
 - Google Search Console — <https://search.google.com/search-console>
 - Rich Results Test — <https://search.google.com/test/rich-results>
 - PageSpeed Insights — <https://pagespeed.web.dev>
-- Mobile-Friendly Test — <https://search.google.com/test/mobile-friendly>
+- Bing Webmaster Tools — <https://www.bing.com/webmasters>
 - Ukrainian domains — <https://imena.ua>
 - Local directories: <https://list.in.ua>, <https://te.ua>, <https://2gis.ua>
