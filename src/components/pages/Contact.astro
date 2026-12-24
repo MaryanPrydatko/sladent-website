@@ -8,6 +8,7 @@ import { t, PHONE, PHONE_SHOWN, EMAIL, MAPS, type Lang } from '../../lib/site';
 const { lang } = Astro.props as { lang: Lang };
 const x = (uk: string, en: string) => (lang === 'uk' ? uk : en);
 const T = t[lang];
+const TURNSTILE_SITEKEY = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '0x4AAAAAAG_oMq6MX9woiZtf';
 ---
 <PageHead lead={x('Найшвидше записатися телефоном. Або залиште заявку нижче, і адміністратор передзвонить.', 'The fastest way to book is by phone. Or leave a request below and our administrator will call you back.')}>
   <Fragment slot="title">{x('Контакти ', 'Contact ')}<em>{x('і запис', 'and booking')}</em></Fragment>
@@ -45,6 +46,7 @@ const T = t[lang];
         <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
         <input type="hidden" name="lang" value={lang} />
         <input type="hidden" name="t" value="" />
+        <div class="turnstile" data-turnstile data-sitekey={TURNSTILE_SITEKEY} data-action="booking" data-language={lang}></div>
         <Button type="submit">{x('Надіслати заявку', 'Send request')}</Button>
         <p class="fine">{x('Адміністратор зателефонує в робочий час. Номер потрібен лише для запису.', 'Our administrator will call during opening hours. We use your number only to book your visit.')}</p>
       </form>
@@ -53,6 +55,7 @@ const T = t[lang];
         <p>{x('Адміністратор зателефонує вам у робочий час і підбере зручний час прийому.', 'Our administrator will call you during opening hours to find a time for your visit.')}</p>
       </div>
       <p class="msg fail" data-fail hidden role="alert">{x('Не вдалося надіслати заявку. Будь ласка, зателефонуйте нам:', 'The request could not be sent. Please call us:')} <a href={`tel:${PHONE}`}>{PHONE_SHOWN}</a></p>
+      <p class="msg fail" data-verify-fail hidden role="alert">{x('Підтвердіть, будь ласка, що заявку надсилає людина, і спробуйте ще раз. Або зателефонуйте нам:', 'Please confirm that a person is sending this request, then try again. Or call us:')} <a href={`tel:${PHONE}`}>{PHONE_SHOWN}</a></p>
     </div>
   </div>
 </section>
@@ -86,6 +89,7 @@ const T = t[lang];
   input:focus, textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
   form.tried input:invalid { border-color: var(--red); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .turnstile { width: 100%; min-height: 65px; }
   .fine { font-size: .9375rem; color: var(--grey); }
   form [data-slot="button"] { margin-top: .25rem; }
   @media (max-width: 640px) { form [data-slot="button"] { width: 100%; } }

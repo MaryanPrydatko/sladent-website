@@ -16,9 +16,12 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // BOOKING_TO (recipients) is a secret: wrangler secret put BOOKING_TO
+  // BOOKING_TO (recipients) and TURNSTILE_SECRET are secrets: wrangler secret put <NAME>
   "send_email": [{ "name": "EMAIL" }],
-  "vars": { "BOOKING_FROM": "zapys@sladent.com" },
+  "vars": {
+    "BOOKING_FROM": "zapys@sladent.com",
+    "TURNSTILE_HOSTNAMES": "sladent.com,www.sladent.com"
+  },
   // A trace for every worker call, code logs and issues, kept 7 days. Request logs stay off: they keep the visitor's IP.
   "observability": {
     "enabled": true,
