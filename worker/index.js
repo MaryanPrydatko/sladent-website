@@ -1,3 +1,4 @@
+import { verifyTurnstile } from './turnstile.js';
 
 const MIN_MS = 3000;
 
@@ -15,6 +16,10 @@ export default {
     try { f = await request.formData(); } catch { return reply(400); }
     const get = (k) => String(f.get(k) ?? '').trim();
     en = get('lang') === 'en';
+
+    const verified = await verifyTurnstile(request, env, f.get('cf-turnstile-response'));
+    if (!verified) return reply(403);
+
     const name = get('name').slice(0, 80);
     const phone = get('phone').slice(0, 30);
     const note = get('note').slice(0, 1000);
@@ -49,9 +54,10 @@ export default {
     // Without JavaScript the form posts normally, so answer with the contact page and its message shown
     async function reply(status) {
       const ok = status === 200;
-      if (js) return Response.json({ ok }, { status });
+      if (js) return Response.json({ ok, verify: status === 403 }, { status });
       const page = await env.ASSETS.fetch(new URL(en ? '/en/contact/' : '/contact/', url.origin));
-      const rw = new HTMLRewriter().on(ok ? '[data-done]' : '[data-fail]', { element: (el) => el.removeAttribute('hidden') });
+      const failSel = status === 403 ? '[data-verify-fail]' : '[data-fail]';
+      const rw = new HTMLRewriter().on(ok ? '[data-done]' : failSel, { element: (el) => el.removeAttribute('hidden') });
       if (ok) rw.on('[data-booking] form', { element: (el) => el.setAttribute('hidden', '') });
       return rw.transform(new Response(page.body, { status, headers: page.headers }));
     }

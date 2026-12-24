@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local wrangler. Never commit real secrets.
+# Production TURNSTILE_SECRET is already bound on the sladent-site Worker.
+
+BOOKING_TO=clinic@example.com
+TURNSTILE_SECRET=replace-with-your-turnstile-secret
+# Local widget hostnames only. Production uses sladent.com,www.sladent.com from wrangler.jsonc.
+TURNSTILE_HOSTNAMES=localhost,127.0.0.1

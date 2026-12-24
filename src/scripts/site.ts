@@ -103,26 +103,77 @@ if (!reduce && 'IntersectionObserver' in window) {
 }
 
 
+type TurnstileApi = {
+  render: (container: HTMLElement, options: { sitekey: string; action: string; language?: string; theme?: string; size?: string; 'error-callback'?: () => boolean }) => string;
+  reset: (widgetId: string) => void;
+  getResponse: (widgetId: string) => string | undefined;
+};
+const turnstileWindow = window as Window & { turnstile?: TurnstileApi };
+
+const loadTurnstile = () => new Promise<TurnstileApi>((resolve, reject) => {
+  if (turnstileWindow.turnstile) return resolve(turnstileWindow.turnstile);
+  const ready = () => turnstileWindow.turnstile ? resolve(turnstileWindow.turnstile) : reject(new Error('turnstile'));
+  const existing = document.querySelector<HTMLScriptElement>('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]');
+  if (existing) {
+    existing.addEventListener('load', ready, { once: true });
+    existing.addEventListener('error', () => reject(new Error('turnstile')), { once: true });
+    return;
+  }
+  const script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async = true;
+  script.addEventListener('load', ready, { once: true });
+  script.addEventListener('error', () => reject(new Error('turnstile')), { once: true });
+  document.head.appendChild(script);
+});
+
 document.querySelectorAll<HTMLElement>('[data-booking]').forEach((box) => {
   const form = box.querySelector('form')!;
   const done = box.querySelector<HTMLElement>('[data-done]')!;
   const fail = box.querySelector<HTMLElement>('[data-fail]')!;
+  const verifyFail = box.querySelector<HTMLElement>('[data-verify-fail]')!;
   const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const mount = form.querySelector<HTMLElement>('[data-turnstile]');
+  let widgetId: string | undefined;
   form.querySelector<HTMLInputElement>('[name="t"]')!.value = String(Date.now());
   btn.addEventListener('click', () => form.classList.add('tried'));
+  if (mount?.dataset.sitekey) {
+    loadTurnstile().then((turnstile) => {
+      widgetId = turnstile.render(mount, {
+        sitekey: mount.dataset.sitekey!,
+        action: mount.dataset.action || 'booking',
+        language: mount.dataset.language,
+        theme: 'light',
+        size: 'flexible',
+        'error-callback': () => true,
+      });
+    }).catch(() => {});
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     fail.hidden = true;
+    verifyFail.hidden = true;
     btn.disabled = true;
     try {
+      const token = widgetId !== undefined ? turnstileWindow.turnstile?.getResponse(widgetId) : '';
+      if (!token) {
+        verifyFail.hidden = false;
+        throw new Error('verify');
+      }
       const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+      if (r.status === 403) {
+        verifyFail.hidden = false;
+        throw new Error('verify');
+      }
       if (!r.ok) throw new Error(String(r.status));
       form.hidden = true;
       done.hidden = false;
       done.focus();
     } catch {
-      fail.hidden = false;
+      if (fail.hidden && verifyFail.hidden) fail.hidden = false;
       btn.disabled = false;
+    } finally {
+      if (widgetId !== undefined) turnstileWindow.turnstile?.reset(widgetId);
     }
   });
 });

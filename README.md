@@ -21,6 +21,7 @@ Astro and Tailwind, built to static pages in `dist/`, served by Cloudflare Worke
 - `src/components/pages/` holds one component per page; the Ukrainian and English routes in `src/pages/` both use them. Shared text, hours, doctors and reviews are in `src/lib/site.ts`, the treatments in `src/lib/services.ts`.
 - `src/scripts/site.ts` does the small live parts: the mobile menu, the "open now" status in Kyiv time, the before/after slider, video loops and the booking form. The pages still read fine without it.
 - `worker/index.js` answers `POST /api/booking` and emails the request through Cloudflare Email Service. Everything else is served straight from `dist/`. The recipients are the `BOOKING_TO` secret, not in the repo.
+- The booking form uses Cloudflare Turnstile. The public sitekey defaults to the managed widget for sladent.com and can be overridden with `PUBLIC_TURNSTILE_SITEKEY` at build time. The Worker checks each token with Siteverify before sending email. `TURNSTILE_SECRET` is a Worker secret. `TURNSTILE_HOSTNAMES` is set in `wrangler.jsonc` to `sladent.com,www.sladent.com`.
 
 ## Search
 
@@ -35,4 +36,4 @@ Most patients find a clinic through search, so the site does the local SEO work:
 
 ## Running it
 
-`npm install`, then `npm run dev` for the site, or `npm run build` and `npx wrangler dev` to try the booking form locally (emails are written to a local file, not sent). `npm run deploy` builds and deploys to Cloudflare.
+`npm install`, then `npm run dev` for the site, or `npm run build` and `npx wrangler dev` to try the booking form locally (emails are written to a local file, not sent). Copy `.dev.vars.example` to `.dev.vars` and fill in `TURNSTILE_SECRET` plus local `TURNSTILE_HOSTNAMES` (`localhost,127.0.0.1`) before trying the form with Wrangler. `npm test` checks the Worker verification logic. `npm run deploy` builds and deploys to Cloudflare.
